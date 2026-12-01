@@ -43,6 +43,27 @@
       "description": "围绕 Agent 的工程实践：让 Agent 能接力干活、能操作手机，也能从旧应用里把数据取出来。",
       "projects": [
         {
+          "id": "paseo-antigravity",
+          "name": "paseo-antigravity",
+          "repo": "robbin/paseo-antigravity",
+          "featured": false,
+          "tagline": "让 Paseo 里的 Antigravity 编程 Agent 更可靠：长会话不轻易中断，停止、恢复和额度查询都有据可查。",
+          "highlights": [
+            "基于 Paseo 官方 ACP SDK 封装 Google 官方 agy CLI，补强取消超时、子进程清理、大段历史恢复与电脑睡眠唤醒处理，并保留底层错误原因。",
+            "可选的 SSE 停滞恢复默认关闭；开启后保护前台工具、待审批与已观测到的未完成后台任务，仅在满足安全条件时取消并尝试续接，不盲目重放原始用户请求。",
+            "通过官方 agy /usage 命令展示套餐额度，支持实时开关；沿用已有 CLI 登录，不提取 OAuth 凭据、不读取私有会话数据库，也不调用私有接口。"
+          ],
+          "stack": [
+            "TypeScript",
+            "Paseo Plugin",
+            "ACP",
+            "Antigravity CLI"
+          ],
+          "links": [],
+          "stars": 59,
+          "language": "TypeScript"
+        },
+        {
           "id": "grokbot-local-agent",
           "name": "grokbot-local-agent",
           "repo": "robbin/grokbot-local-agent",

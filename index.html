@@ -49,19 +49,48 @@
     <h1 class="hero-title">范凯 <span class="hero-en">Robbin</span></h1>
     <p class="identity">2003 年创办 JavaEye，推动开源技术在中国开发者中的普及；曾任 CSDN、丁香园 CTO，带队打造服务上千万人的丁香医生在线问诊和上亿人使用的疫情地图。现在专注 AI 实践与课程，用 AI 创造价值，把个人能力经营成事业。</p>
     <dl class="hero-stats">
-      <div><dt>开源项目</dt><dd>7</dd></div>
-      <div><dt>GitHub Stars</dt><dd>1,322</dd></div>
-      <div><dt>近期 AI / Agent</dt><dd>4</dd></div>
+      <div><dt>开源项目</dt><dd>8</dd></div>
+      <div><dt>GitHub Stars</dt><dd>1,381</dd></div>
+      <div><dt>近期 AI / Agent</dt><dd>5</dd></div>
     </dl>
   </section>
 
   <main>
     <section class="section" id="recent" aria-labelledby="recent-title">
       <div class="section-head">
-        <h2 id="recent-title"><span class="section-count">04</span>近期项目（AI / Agent）</h2>
+        <h2 id="recent-title"><span class="section-count">05</span>近期项目（AI / Agent）</h2>
         <p class="section-desc">围绕 Agent 的工程实践：让 Agent 能接力干活、能操作手机，也能从旧应用里把数据取出来。</p>
       </div>
       <div class="list">
+      <article class="card" id="paseo-antigravity">
+        <header class="card-head">
+          <h3><a href="https://github.com/robbin/paseo-antigravity" target="_blank" rel="noopener">paseo-antigravity</a></h3>
+          <a class="anchor" href="#paseo-antigravity" aria-label="复制 paseo-antigravity 的链接" title="本项目链接">#</a>
+          
+        </header>
+        <p class="tagline">让 Paseo 里的 Antigravity 编程 Agent 更可靠：长会话不轻易中断，停止、恢复和额度查询都有据可查。</p>
+        <ul class="highlights">
+          <li>基于 Paseo 官方 ACP SDK 封装 Google 官方 agy CLI，补强取消超时、子进程清理、大段历史恢复与电脑睡眠唤醒处理，并保留底层错误原因。</li>
+          <li>可选的 SSE 停滞恢复默认关闭；开启后保护前台工具、待审批与已观测到的未完成后台任务，仅在满足安全条件时取消并尝试续接，不盲目重放原始用户请求。</li>
+          <li>通过官方 agy /usage 命令展示套餐额度，支持实时开关；沿用已有 CLI 登录，不提取 OAuth 凭据、不读取私有会话数据库，也不调用私有接口。</li>
+        </ul>
+        <ul class="stack" aria-label="技术栈">
+          <li>TypeScript</li><li>Paseo Plugin</li><li>ACP</li><li>Antigravity CLI</li>
+        </ul>
+        <footer class="card-foot">
+          <a class="meta-link" href="https://github.com/robbin/paseo-antigravity" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        
+          <div class="stats">
+          <span class="stat" title="GitHub stars">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
+          59
+        </span>
+          <span class="stat" title="主要语言">
+          <span class="lang-dot" style="--lang-color:#3178c6"></span>TypeScript
+        </span>
+          </div>
+        </footer>
+      </article>
       <article class="card card-featured" id="grokbot-local-agent">
         <header class="card-head">
           <h3><a href="https://github.com/robbin/grokbot-local-agent" target="_blank" rel="noopener">grokbot-local-agent</a></h3>
