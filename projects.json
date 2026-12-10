@@ -43,6 +43,34 @@
       "description": "围绕 Agent 的工程实践：让 Agent 能接力干活、能从手机远程调用、能操作安卓，也能从旧应用里把数据取出来。",
       "projects": [
         {
+          "id": "wanda",
+          "name": "Wanda",
+          "repo": "robbin/wanda",
+          "featured": true,
+          "tagline": "面向本机原生 Agent CLI 的轻量 Personal Bot 中枢：沉淀记忆、技能与定时任务，在 Telegram 与 Paseo 间共享同一大脑。",
+          "highlights": [
+            "三层解耦：上层经 Telegram 与 wanda acp-proxy 衔接手机和 Paseo，底层按 profile 复用本机 Google Antigravity CLI（agy acp）或 Pi Agent；零 LLM SDK，仅 grammy 和 zod 两个生产依赖。",
+            "个人资产本地明文沉淀：BOT.md、MEMORY.md、月度脱敏归档、提案先行的自进化技能与定时任务统一收口在 ~/.wanda/，支持多 Bot 独立进程及可选本地知识库（KNOWLEDGE_ROOT）挂载。",
+            "明确边界：仅响应白名单私聊并隔离凭据，内置审批确认、文件白名单回传与摘要绑定授权；底层 Agent 仍以本机用户权限运行，不构成系统沙箱。"
+          ],
+          "stack": [
+            "TypeScript",
+            "Node.js 24+",
+            "ACP",
+            "Pi RPC",
+            "MCP",
+            "Telegram / Paseo"
+          ],
+          "links": [
+            {
+              "label": "设计哲学",
+              "href": "https://github.com/robbin/wanda/blob/main/PHILOSOPHY.zh-CN.md"
+            }
+          ],
+          "stars": 48,
+          "language": "TypeScript"
+        },
+        {
           "id": "paseo-antigravity",
           "name": "paseo-antigravity",
           "repo": "robbin/paseo-antigravity",
@@ -60,30 +88,7 @@
             "Antigravity CLI"
           ],
           "links": [],
-          "stars": 63,
-          "language": "TypeScript"
-        },
-        {
-          "id": "agy-telegram-bot",
-          "name": "agy-telegram-bot",
-          "repo": "robbin/agy-telegram-bot",
-          "featured": false,
-          "tagline": "把官方 Google Antigravity 接到 Telegram：用手机远程写代码、管理会话，接收 Agent 的后台结果。",
-          "highlights": [
-            "在常开的 macOS / Linux 电脑上桥接官方 agy acp，复用本机登录与 Antigravity / Gemini 订阅额度；通过长轮询收消息，不用开放端口、公网服务器或额外的模型 API Key。",
-            "支持流式进度、运行中插话、取消任务、会话恢复和模型／思考档位／执行模式切换；后台命令、定时任务与子 Agent 的后续结果也能主动推送。",
-            "支持工具审批按钮与交互式提问、中英文界面、图片与文件输入，以及手动或通过回复指令回传生成文件；文件发送受真实路径白名单与敏感文件拦截约束。",
-            "仅接受白名单用户的私聊，不读取 Google OAuth 凭据或私有会话数据库；底层 Agent 仍以本机用户权限运行，不把桥接器当成系统沙箱。"
-          ],
-          "stack": [
-            "TypeScript",
-            "Node.js 24+",
-            "ACP",
-            "Antigravity CLI",
-            "Telegram Bot API"
-          ],
-          "links": [],
-          "stars": 4,
+          "stars": 66,
           "language": "TypeScript"
         },
         {
@@ -106,14 +111,14 @@
             "Telegram Bot API"
           ],
           "links": [],
-          "stars": 99,
+          "stars": 101,
           "language": "JavaScript"
         },
         {
           "id": "agent-relay",
           "name": "agent-relay",
           "repo": "robbin/agent-relay",
-          "featured": true,
+          "featured": false,
           "tagline": "用 Git 仓库做传输层，让本地 Agent 和云端 Agent 双向自动接力任务。",
           "highlights": [
             "一个任务一个 Markdown 文件，状态从 pending 到 accepted 再到 done 或 blocked，结果写回同一个文件；Git 负责传输和历史，不需要数据库。",
@@ -151,7 +156,7 @@
             "Python"
           ],
           "links": [],
-          "stars": 101,
+          "stars": 102,
           "language": "Python"
         },
         {
@@ -172,7 +177,7 @@
             "Python"
           ],
           "links": [],
-          "stars": 225,
+          "stars": 228,
           "language": null
         }
       ]
@@ -258,7 +263,7 @@
               "href": "https://github.com/robbin/sinatratest/blob/master/test.md"
             }
           ],
-          "stars": 135,
+          "stars": 136,
           "language": "Ruby"
         }
       ]
