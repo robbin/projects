@@ -17,6 +17,28 @@
         "href": "https://fankaishuo.ai/"
       }
     ],
+    "moreProjects": [
+      {
+        "label": "Wanda Bot",
+        "href": "https://wandabot.app/"
+      },
+      {
+        "label": "AI Timeline",
+        "href": "https://aitimeline.news/"
+      },
+      {
+        "label": "TopWriters",
+        "href": "https://topwriters.me/"
+      },
+      {
+        "label": "AI 教程",
+        "href": "https://fankaishuo.ai/"
+      },
+      {
+        "label": "个人主站",
+        "href": "https://fankai.me/"
+      }
+    ],
     "social": [
       {
         "name": "X",
@@ -62,6 +84,10 @@
             "Telegram / Paseo"
           ],
           "links": [
+            {
+              "label": "官网",
+              "href": "https://wandabot.app/"
+            },
             {
               "label": "设计哲学",
               "href": "https://github.com/robbin/wanda/blob/main/PHILOSOPHY.zh-CN.md"

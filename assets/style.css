@@ -139,7 +139,11 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 24px; }
 .lang-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lang-color, var(--lang-fallback)); }
 
 /* Footer */
-.site-footer { max-width: var(--measure); margin: 64px auto 0; padding: 24px 24px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.site-footer { max-width: var(--measure); margin: 64px auto 0; padding: 24px 24px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 10px; }
+.footer-projects, .footer-meta { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.footer-label { color: var(--muted); }
+.footer-projects a { color: var(--ink-soft); }
+.footer-projects a:hover { color: var(--accent); }
 .footer-sep { color: var(--line-strong); }
 
 /* Responsive */

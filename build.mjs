@@ -178,6 +178,12 @@ const nav = site.nav
       `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener">${escapeHtml(item.label)}<span class="nav-arrow" aria-hidden="true">↗</span></a>`,
   )
   .join("\n        ");
+const moreProjects = (site.moreProjects ?? [])
+  .map(
+    (item) =>
+      `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener">${escapeHtml(item.label)}</a>`,
+  )
+  .join('\n      <span class="footer-sep" aria-hidden="true">·</span>\n      ');
 const social = site.social.map(renderSocial).join("\n        ");
 const sections = data.sections.map(renderSection).join("\n\n");
 const allProjects = data.sections.flatMap((s) => s.projects);
@@ -237,9 +243,15 @@ ${sections}
   </main>
 
   <footer class="site-footer">
-    <span>${escapeHtml(site.domain)}</span>
-    <span class="footer-sep" aria-hidden="true">·</span>
-    <span>项目数据来自 <a href="https://github.com/robbin" target="_blank" rel="noopener">GitHub</a></span>
+    <nav class="footer-projects" aria-label="更多作品">
+      <span class="footer-label">更多作品：</span>
+      ${moreProjects}
+    </nav>
+    <div class="footer-meta">
+      <span>${escapeHtml(site.domain)}</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>项目数据来自 <a href="https://github.com/robbin" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
   </footer>
 </body>
 </html>
