@@ -3,3 +3,4 @@ NOTES.md
 dist/
 node_modules/
 .wrangler/
+.cloudflare/
