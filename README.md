@@ -99,11 +99,21 @@ PY
 | 默认域名 | `fankai-projects.pages.dev` |
 | 自定义域名 | `projects.fankai.me` |
 | 生产分支 | `main` |
-| 发布方式 | Wrangler Direct Upload，未关联 Git Provider |
+| 发布方式 | GitHub Actions（`cloudflare/wrangler-action`）自动部署到现有 Direct Upload 项目 |
 
-更新时先运行 `node build.mjs`，检查并提交 `projects.json` 和生成的 `index.html`，再推送 GitHub。**仅 `git push` 不会更新线上站点。** GitHub API 请求失败时构建会保留旧值，因此发布前还须检查构建日志，不能把旧值称为本次已刷新。
+### 自动发布（默认）
 
-只发布 `index.html` 与 `assets/` 中的静态资源，不上传整个仓库、源码、凭据或本地缓存。将这两项复制到仓库外的专用发布目录后执行：
+更新时先在本地运行 `node build.mjs` 刷新 GitHub 元数据，检查构建日志无失败回退后提交 `projects.json` 与 `index.html` 并推送到 `main`。GitHub Actions 工作流 `.github/workflows/deploy.yml` 会自动触发：
+
+1. 执行 `node build.mjs --offline`，确保 `index.html` 与已提交的 `projects.json` 一致。
+2. 仅将 `index.html` 与 `assets/` 组装到临时目录 `dist/`，不上传源码、配置或仓库杂项。
+3. 使用仓库 Actions Secrets（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`）调用 Wrangler 部署到 `fankai-projects` 的 `main` 分支。
+
+也支持在 GitHub Actions 页面通过 `workflow_dispatch` 手动触发重新发布。
+
+### 手动兜底发布
+
+如需绕过 GitHub Actions 从本机手动发布，只复制 `index.html` 与 `assets/` 到仓库外的专用发布目录后执行：
 
 ```bash
 wrangler pages deploy /absolute/path/to/public \
@@ -113,8 +123,8 @@ wrangler pages deploy /absolute/path/to/public \
   --commit-dirty=false
 ```
 
-命令需从本仓库已提交且无待发布修改的工作区运行，并使用已有的 Cloudflare 授权；不要把凭据写入仓库。发布后读取精确 deployment，确认生产环境、完整提交 SHA 和成功状态，再核对自定义域名上的页面与静态资源。
+命令需从已提交且工作区干净的目录运行，并使用本机已有的 Cloudflare 授权，不要把凭据写入仓库。发布后可检查对应 deployment 的生产环境、提交 SHA 与状态，再核对 `projects.fankai.me` 的页面与静态资源。
 
 ## 部署边界
 
-构建脚本不执行 `git push`、部署或 DNS 变更。发布需要明确授权；本次更新不改变域名绑定、账户权限或部署方式。
+构建脚本不执行 `git push`、部署或 DNS 变更；自动发布工作流只部署静态页面，不改变域名绑定、账户权限或 Cloudflare Pages 项目配置。
