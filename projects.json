@@ -71,16 +71,16 @@
           "featured": true,
           "tagline": "面向本机原生 Agent CLI 的轻量 Personal Bot 中枢：沉淀记忆、技能与定时任务，在 Telegram 与 Paseo 间共享同一大脑。",
           "highlights": [
-            "三层解耦：上层经 Telegram 与 wanda acp-proxy 衔接手机和 Paseo，底层按 profile 复用本机 Google Antigravity CLI（agy acp）或 Pi Agent；零 LLM SDK，仅 grammy 和 zod 两个生产依赖。",
-            "个人资产本地明文沉淀：BOT.md、MEMORY.md、月度脱敏归档、提案先行的自进化技能与定时任务统一收口在 ~/.wanda/，支持多 Bot 独立进程及可选本地知识库（KNOWLEDGE_ROOT）挂载。",
-            "明确边界：仅响应白名单私聊并隔离凭据，内置审批确认、文件白名单回传与摘要绑定授权；底层 Agent 仍以本机用户权限运行，不构成系统沙箱。"
+            "三层解耦与多后端复用：上层衔接 Telegram（Bot 模式）与 Paseo（Agent 模式，agy 走 wanda acp-proxy，其余后端走内置 paseo-wanda-brain 钩子插件），底层按 profile 复用本机 Google Antigravity CLI（agy acp）、Claude Code、Codex CLI 或 Pi Agent；零 LLM SDK，仅 grammy 和 zod 两个生产依赖，并提供无头 wanda/core 入口。",
+            "个人资产本地复利沉淀：三级渐进记忆（shared/USER.md、BOT.md + MEMORY.md、memory/<topic>.md）、月度脱敏归档配私有 SQLite FTS5 极速检索（wanda-brain MCP）、提案先行的自进化技能、定时任务与可选本地知识库（KNOWLEDGE_ROOT）统一收口在 ~/.wanda/，支持多 Bot 独立进程与跨 Bot 共享基座。",
+            "明确边界与单用户可用性：仅响应白名单私聊并隔离凭据，支持私聊多话题、/btw 快问、/bg 后台任务、交互审批与文件白名单回传；底层 Agent 仍以本机用户权限运行，不构成系统沙箱。"
           ],
           "stack": [
             "TypeScript",
             "Node.js 24+",
-            "ACP",
-            "Pi RPC",
-            "MCP",
+            "agy / Claude / Codex / Pi",
+            "ACP / MCP",
+            "SQLite FTS5",
             "Telegram / Paseo"
           ],
           "links": [
@@ -90,10 +90,10 @@
             },
             {
               "label": "设计哲学",
-              "href": "https://github.com/robbin/wanda/blob/main/PHILOSOPHY.zh-CN.md"
+              "href": "https://github.com/robbin/wanda/blob/main/docs/PHILOSOPHY.zh-CN.md"
             }
           ],
-          "stars": 48,
+          "stars": 111,
           "language": "TypeScript"
         },
         {
@@ -114,7 +114,7 @@
             "Antigravity CLI"
           ],
           "links": [],
-          "stars": 66,
+          "stars": 70,
           "language": "TypeScript"
         },
         {
@@ -137,7 +137,7 @@
             "Telegram Bot API"
           ],
           "links": [],
-          "stars": 101,
+          "stars": 102,
           "language": "JavaScript"
         },
         {
@@ -182,7 +182,7 @@
             "Python"
           ],
           "links": [],
-          "stars": 102,
+          "stars": 103,
           "language": "Python"
         },
         {

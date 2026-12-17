@@ -50,7 +50,7 @@
     <p class="identity">2003 年创办 JavaEye，推动开源技术在中国开发者中的普及；曾任 CSDN、丁香园 CTO，带队打造服务上千万人的丁香医生在线问诊和上亿人使用的疫情地图。现在专注 AI 实践与课程，用 AI 创造价值，把个人能力经营成事业。</p>
     <dl class="hero-stats">
       <div><dt>开源项目</dt><dd>9</dd></div>
-      <div><dt>GitHub Stars</dt><dd>1,463</dd></div>
+      <div><dt>GitHub Stars</dt><dd>1,532</dd></div>
       <div><dt>近期 AI / Agent</dt><dd>6</dd></div>
     </dl>
   </section>
@@ -70,21 +70,21 @@
         </header>
         <p class="tagline">面向本机原生 Agent CLI 的轻量 Personal Bot 中枢：沉淀记忆、技能与定时任务，在 Telegram 与 Paseo 间共享同一大脑。</p>
         <ul class="highlights">
-          <li>三层解耦：上层经 Telegram 与 wanda acp-proxy 衔接手机和 Paseo，底层按 profile 复用本机 Google Antigravity CLI（agy acp）或 Pi Agent；零 LLM SDK，仅 grammy 和 zod 两个生产依赖。</li>
-          <li>个人资产本地明文沉淀：BOT.md、MEMORY.md、月度脱敏归档、提案先行的自进化技能与定时任务统一收口在 ~/.wanda/，支持多 Bot 独立进程及可选本地知识库（KNOWLEDGE_ROOT）挂载。</li>
-          <li>明确边界：仅响应白名单私聊并隔离凭据，内置审批确认、文件白名单回传与摘要绑定授权；底层 Agent 仍以本机用户权限运行，不构成系统沙箱。</li>
+          <li>三层解耦与多后端复用：上层衔接 Telegram（Bot 模式）与 Paseo（Agent 模式，agy 走 wanda acp-proxy，其余后端走内置 paseo-wanda-brain 钩子插件），底层按 profile 复用本机 Google Antigravity CLI（agy acp）、Claude Code、Codex CLI 或 Pi Agent；零 LLM SDK，仅 grammy 和 zod 两个生产依赖，并提供无头 wanda/core 入口。</li>
+          <li>个人资产本地复利沉淀：三级渐进记忆（shared/USER.md、BOT.md + MEMORY.md、memory/&lt;topic&gt;.md）、月度脱敏归档配私有 SQLite FTS5 极速检索（wanda-brain MCP）、提案先行的自进化技能、定时任务与可选本地知识库（KNOWLEDGE_ROOT）统一收口在 ~/.wanda/，支持多 Bot 独立进程与跨 Bot 共享基座。</li>
+          <li>明确边界与单用户可用性：仅响应白名单私聊并隔离凭据，支持私聊多话题、/btw 快问、/bg 后台任务、交互审批与文件白名单回传；底层 Agent 仍以本机用户权限运行，不构成系统沙箱。</li>
         </ul>
         <ul class="stack" aria-label="技术栈">
-          <li>TypeScript</li><li>Node.js 24+</li><li>ACP</li><li>Pi RPC</li><li>MCP</li><li>Telegram / Paseo</li>
+          <li>TypeScript</li><li>Node.js 24+</li><li>agy / Claude / Codex / Pi</li><li>ACP / MCP</li><li>SQLite FTS5</li><li>Telegram / Paseo</li>
         </ul>
         <footer class="card-foot">
           <a class="meta-link" href="https://github.com/robbin/wanda" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
         <a class="meta-link" href="https://wandabot.app/" target="_blank" rel="noopener">官网<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        <a class="meta-link" href="https://github.com/robbin/wanda/blob/main/PHILOSOPHY.zh-CN.md" target="_blank" rel="noopener">设计哲学<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        <a class="meta-link" href="https://github.com/robbin/wanda/blob/main/docs/PHILOSOPHY.zh-CN.md" target="_blank" rel="noopener">设计哲学<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          48
+          111
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#3178c6"></span>TypeScript
@@ -113,7 +113,7 @@
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          66
+          70
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#3178c6"></span>TypeScript
@@ -143,7 +143,7 @@
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          101
+          102
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#f1e05a"></span>JavaScript
@@ -203,7 +203,7 @@
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          102
+          103
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#3572a5"></span>Python
