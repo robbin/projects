@@ -49,8 +49,8 @@
     <h1 class="hero-title">范凯 <span class="hero-en">Robbin</span></h1>
     <p class="identity">2003 年创办 JavaEye，推动开源技术在中国开发者中的普及；曾任 CSDN、丁香园 CTO，带队打造服务上千万人的丁香医生在线问诊和上亿人使用的疫情地图。现在专注 AI 实践与课程，用 AI 创造价值，把个人能力经营成事业。</p>
     <dl class="hero-stats">
-      <div><dt>开源项目</dt><dd>9</dd></div>
-      <div><dt>GitHub Stars</dt><dd>1,532</dd></div>
+      <div><dt>开源项目</dt><dd>8</dd></div>
+      <div><dt>GitHub Stars</dt><dd>1,382</dd></div>
       <div><dt>近期 AI / Agent</dt><dd>6</dd></div>
     </dl>
   </section>
@@ -59,7 +59,7 @@
     <section class="section" id="recent" aria-labelledby="recent-title">
       <div class="section-head">
         <h2 id="recent-title"><span class="section-count">06</span>近期项目（AI / Agent）</h2>
-        <p class="section-desc">围绕 Agent 的工程实践：让 Agent 能接力干活、能从手机远程调用、能操作安卓，也能从旧应用里把数据取出来。</p>
+        <p class="section-desc">围绕 AI 与 Agent 的工程实践：本地 Agent 中枢、原生语音输入、手机远程调用、操作安卓，以及从旧应用里把数据取出来。</p>
       </div>
       <div class="list">
       <article class="card card-featured" id="Wanda">
@@ -84,10 +84,40 @@
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          111
+          123
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#3178c6"></span>TypeScript
+        </span>
+          </div>
+        </footer>
+      </article>
+      <article class="card card-featured" id="Echo">
+        <header class="card-head">
+          <h3><a href="https://github.com/robbin/echo" target="_blank" rel="noopener">Echo</a></h3>
+          <a class="anchor" href="#Echo" aria-label="复制 Echo 的链接" title="本项目链接">#</a>
+          <span class="badge">精选</span>
+        </header>
+        <p class="tagline">极简的 macOS 原生菜单栏语音输入工具：纯 Swift、零第三方依赖，按键开麦实时转写、自动去口癖并安全上屏。</p>
+        <ul class="highlights">
+          <li>纯 Swift 原生轻量：基于 AppKit、Foundation、AVAudioEngine 与 Carbon 构建，无需完整 Xcode，零外部包依赖，不引入重型本地常驻守护进程，内存与电量开销极低。</li>
+          <li>不抢焦点、不污染剪贴板：非激活浮窗胶囊展示实时声波与状态；自动粘贴前复核前台应用 PID，并为临时剪贴板打上瞬态标记（避免进入剪贴板历史）且在粘贴后自动恢复原内容。</li>
+          <li>长口述不丢稿与双层词表：录音同步增量落盘本地 WAV，ASR 原文原子落盘后再分段并发润色，支持十几分钟连续口述与随时按 Esc 取消；纯文本 vocab.txt 同时注入上游实时 ASR 与下游 OpenAI 兼容 LLM，配置、历史与录音均保存在本地 ~/.config/echo/。</li>
+        </ul>
+        <ul class="stack" aria-label="技术栈">
+          <li>Swift</li><li>macOS 14+</li><li>AppKit / Carbon</li><li>AVAudioEngine</li><li>Qwen3-ASR Realtime</li><li>OpenAI-compatible LLM</li>
+        </ul>
+        <footer class="card-foot">
+          <a class="meta-link" href="https://github.com/robbin/echo" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        <a class="meta-link" href="https://github.com/robbin/echo/blob/main/docs/echo-vs-typeless.md" target="_blank" rel="noopener">Echo vs Typeless<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        <a class="meta-link" href="https://github.com/robbin/echo/blob/main/docs/design.md" target="_blank" rel="noopener">设计文档<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+          <div class="stats">
+          <span class="stat" title="GitHub stars">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
+          1
+        </span>
+          <span class="stat" title="主要语言">
+          <span class="lang-dot" style="--lang-color:#f05138"></span>Swift
         </span>
           </div>
         </footer>
@@ -113,7 +143,7 @@
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          70
+          72
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#3178c6"></span>TypeScript
@@ -147,37 +177,6 @@
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#f1e05a"></span>JavaScript
-        </span>
-          </div>
-        </footer>
-      </article>
-      <article class="card" id="agent-relay">
-        <header class="card-head">
-          <h3><a href="https://github.com/robbin/agent-relay" target="_blank" rel="noopener">agent-relay</a></h3>
-          <a class="anchor" href="#agent-relay" aria-label="复制 agent-relay 的链接" title="本项目链接">#</a>
-          
-        </header>
-        <p class="tagline">用 Git 仓库做传输层，让本地 Agent 和云端 Agent 双向自动接力任务。</p>
-        <ul class="highlights">
-          <li>一个任务一个 Markdown 文件，状态从 pending 到 accepted 再到 done 或 blocked，结果写回同一个文件；Git 负责传输和历史，不需要数据库。</li>
-          <li>双向接力：本地交给云端的任务由 webhook 唤醒云端 Agent；云端交给本地的任务通过约每 5 分钟运行的只拉取同步送达。自动执行器默认关闭，仅领取通过 Executor 字段显式启用的任务。</li>
-          <li>支持往返回执：任务标记 Receipt: required 后，接收方完成时另写简短回执，带上结果与下一步，让发送方继续工作；回执不是新任务，也不授予额外权限。</li>
-          <li>附带任务协议、同步脚本、可选执行器、回执通知器和本地／云端 Agent skill；公开版本包含隔离 Git 与模拟执行器测试，不把私有部署的成功当成新环境已验收。</li>
-          <li>三层安全防护：真实路径白名单、任务正文敏感模式扫描、提交出口检查。执行者只提交，由 runner 检查待推送的每个提交后推送指定版本；失败或未知结果留在本地并暂停，发布、删除和部署仍须另行批准。</li>
-        </ul>
-        <ul class="stack" aria-label="技术栈">
-          <li>Git</li><li>Bash</li><li>GitHub Actions</li><li>launchd</li><li>Markdown</li>
-        </ul>
-        <footer class="card-foot">
-          <a class="meta-link" href="https://github.com/robbin/agent-relay" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        
-          <div class="stats">
-          <span class="stat" title="GitHub stars">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          29
-        </span>
-          <span class="stat" title="主要语言">
-          <span class="lang-dot" style="--lang-color:#89e051"></span>Shell
         </span>
           </div>
         </footer>
@@ -242,8 +241,8 @@
 
     <section class="section" id="historical" aria-labelledby="historical-title">
       <div class="section-head">
-        <h2 id="historical-title"><span class="section-count">03</span>历史项目</h2>
-        <p class="section-desc">手工写代码的年代留下来的三个 Ruby 项目，以及一篇关于 ORM 缓存的设计模式文章。</p>
+        <h2 id="historical-title"><span class="section-count">02</span>历史项目</h2>
+        <p class="section-desc">手工写代码的年代留下来的两个 Ruby 项目，以及一篇关于 ORM 缓存的设计模式文章。</p>
       </div>
       <div class="list">
       <article class="card" id="javaeye3">
@@ -297,35 +296,6 @@
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
           685
-        </span>
-          <span class="stat" title="主要语言">
-          <span class="lang-dot" style="--lang-color:#701516"></span>Ruby
-        </span>
-          </div>
-        </footer>
-      </article>
-      <article class="card" id="sinatratest">
-        <header class="card-head">
-          <h3><a href="https://github.com/robbin/sinatratest" target="_blank" rel="noopener">sinatratest</a></h3>
-          <a class="anchor" href="#sinatratest" aria-label="复制 sinatratest 的链接" title="本项目链接">#</a>
-          
-        </header>
-        <p class="tagline">用 Sinatra 写 Ruby Web Service 的服务端模板项目，把 Ruby 的性能尽量榨出来。</p>
-        <ul class="highlights">
-          <li>轻量组合：Sinatra + ActiveRecord + MySQL，配 Oj 做 JSON 序列化，用 second_level_cache 和 Dalli 做对象缓存，生产环境跑在 Rainbows 上。</li>
-          <li>test.md 用 siege 压测，对比了 Fiber 池、多线程、多进程三种并发模型，以及 Rainbows 和 Puma、Dalli 和 redis-store。</li>
-          <li>实测结论：同样 2 个进程，Fiber 池或多线程完成同一批请求约 72–77 秒，多进程要约 251 秒，快了 3 倍多，每个进程内存只有 50–60MB。</li>
-        </ul>
-        <ul class="stack" aria-label="技术栈">
-          <li>Ruby</li><li>Sinatra</li><li>ActiveRecord</li><li>memcached</li><li>Rainbows</li>
-        </ul>
-        <footer class="card-foot">
-          <a class="meta-link" href="https://github.com/robbin/sinatratest" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        <a class="meta-link" href="https://github.com/robbin/sinatratest/blob/master/test.md" target="_blank" rel="noopener">压测记录<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-          <div class="stats">
-          <span class="stat" title="GitHub stars">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          136
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#701516"></span>Ruby

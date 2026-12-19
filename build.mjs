@@ -84,6 +84,7 @@ const LANGUAGE_COLORS = {
   Rust: "#dea584",
   Java: "#b07219",
   "C++": "#f34b7d",
+  Swift: "#f05138",
 };
 
 const formatStars = (stars) => (stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : String(stars));
