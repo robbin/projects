@@ -12,6 +12,8 @@
 ├── build.mjs          # 构建脚本：拉 GitHub 元数据 + 渲染 index.html
 ├── index.html         # 构建产物（生成，勿手改）
 ├── assets/style.css   # 样式（含浅色 / 深色主题）
+├── scripts/           # 产物 SHA-256 摘要校验脚本
+├── tests/             # 离线单元测试
 ├── shots/             # 截图：desktop.png (1280) / mobile.png (390)
 ├── NOTES.md           # README 与简报描述的差异记录
 └── README.md
@@ -105,11 +107,11 @@ PY
 
 更新时先在本地运行 `node build.mjs` 刷新 GitHub 元数据，检查构建日志无失败回退后提交 `projects.json` 与 `index.html` 并推送到 `main`。GitHub Actions 工作流 `.github/workflows/deploy.yml` 会自动触发：
 
-1. 执行 `node build.mjs --offline`，确保 `index.html` 与已提交的 `projects.json` 一致。
-2. 仅将 `index.html` 与 `assets/` 组装到临时目录 `dist/`，不上传源码、配置或仓库杂项。
-3. 使用仓库 Actions Secrets（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`）调用 Wrangler 部署到 `fankai-projects` 的 `main` 分支。
+1. `verify` 阶段运行离线单测与 `node build.mjs --offline`，确保 `index.html` 与已提交的 `projects.json` 一致；仅将 `index.html` 与 `assets/` 组装到临时目录 `dist/`，记录目录 SHA-256 并上传为 `dist` artifact（PR 及非 `main` 分支仅执行验证）。
+2. `deploy` 阶段仅在 `main` 分支的 `push` 或手动 `workflow_dispatch` 时串行执行（`deploy-production` 并发组不取消在途发布），从当前提交稀疏检出校验脚本，下载 `dist` artifact 并复算 SHA-256，不一致或缺失则阻断。
+3. 核对通过后，使用仓库 Actions Secrets（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`）调用 Wrangler 将同一份已验证 artifact 部署到 `fankai-projects` 的 `main` 分支。
 
-也支持在 GitHub Actions 页面通过 `workflow_dispatch` 手动触发重新发布。
+本地也可用 `node scripts/dist-digest.mjs dist` 查看发布目录摘要。也支持在 GitHub Actions 页面通过 `workflow_dispatch` 手动触发重新发布。
 
 ### 手动兜底发布
 
