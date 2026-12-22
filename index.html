@@ -50,7 +50,7 @@
     <p class="identity">2003 年创办 JavaEye，推动开源技术在中国开发者中的普及；曾任 CSDN、丁香园 CTO，带队打造服务上千万人的丁香医生在线问诊和上亿人使用的疫情地图。现在专注 AI 实践与课程，用 AI 创造价值，把个人能力经营成事业。</p>
     <dl class="hero-stats">
       <div><dt>开源项目</dt><dd>8</dd></div>
-      <div><dt>GitHub Stars</dt><dd>1,382</dd></div>
+      <div><dt>GitHub Stars</dt><dd>1,460</dd></div>
       <div><dt>近期 AI / Agent</dt><dd>6</dd></div>
     </dl>
   </section>
@@ -71,8 +71,8 @@
         <p class="tagline">面向本机原生 Agent CLI 的轻量 Personal Bot 中枢：沉淀记忆、技能与定时任务，在 Telegram 与 Paseo 间共享同一大脑。</p>
         <ul class="highlights">
           <li>三层解耦与多后端复用：上层衔接 Telegram（Bot 模式）与 Paseo（Agent 模式，agy 走 wanda acp-proxy，其余后端走内置 paseo-wanda-brain 钩子插件），底层按 profile 复用本机 Google Antigravity CLI（agy acp）、Claude Code、Codex CLI 或 Pi Agent；零 LLM SDK，仅 grammy 和 zod 两个生产依赖，并提供无头 wanda/core 入口。</li>
-          <li>个人资产本地复利沉淀：三级渐进记忆（shared/USER.md、BOT.md + MEMORY.md、memory/&lt;topic&gt;.md）、月度脱敏归档配私有 SQLite FTS5 极速检索（wanda-brain MCP）、提案先行的自进化技能、定时任务与可选本地知识库（KNOWLEDGE_ROOT）统一收口在 ~/.wanda/，支持多 Bot 独立进程与跨 Bot 共享基座。</li>
-          <li>明确边界与单用户可用性：仅响应白名单私聊并隔离凭据，支持私聊多话题、/btw 快问、/bg 后台任务、交互审批与文件白名单回传；底层 Agent 仍以本机用户权限运行，不构成系统沙箱。</li>
+          <li>个人资产本地复利沉淀：四层记忆资产边界与 L0–L2 三级渐进加载（shared/USER.md、BOT.md + MEMORY.md、memory/&lt;topic&gt;.md）、月度脱敏归档配私有 SQLite FTS5 极速检索（wanda-brain MCP）、写前自动快照（wanda-fs MCP）、提案先行的自进化技能、定时任务与可选本地知识库（KNOWLEDGE_ROOT）统一收口在 ~/.wanda/，支持多 Bot 独立进程与跨 Bot 共享基座。</li>
+          <li>明确边界与单用户可用性：仅响应白名单私聊并隔离凭据，支持中英繁三语、私聊话题、Telegram 表情回应与贴纸、/btw 快问、/bg 后台任务、交互审批与文件白名单回传，并持续补强 AGY ACP 并发 steer、Swarm 后台保护与用量桶兼容；底层 Agent 仍以本机用户权限运行，不构成系统沙箱。</li>
         </ul>
         <ul class="stack" aria-label="技术栈">
           <li>TypeScript</li><li>Node.js 24+</li><li>agy / Claude / Codex / Pi</li><li>ACP / MCP</li><li>SQLite FTS5</li><li>Telegram / Paseo</li>
@@ -84,7 +84,7 @@
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          123
+          137
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#3178c6"></span>TypeScript
@@ -100,9 +100,9 @@
         </header>
         <p class="tagline">极简的 macOS 原生菜单栏语音输入工具：纯 Swift、零第三方依赖，按键开麦实时转写、自动去口癖并安全上屏。</p>
         <ul class="highlights">
-          <li>纯 Swift 原生轻量：基于 AppKit、Foundation、AVAudioEngine 与 Carbon 构建，无需完整 Xcode，零外部包依赖，不引入重型本地常驻守护进程，内存与电量开销极低。</li>
-          <li>不抢焦点、不污染剪贴板：非激活浮窗胶囊展示实时声波与状态；自动粘贴前复核前台应用 PID，并为临时剪贴板打上瞬态标记（避免进入剪贴板历史）且在粘贴后自动恢复原内容。</li>
-          <li>长口述不丢稿与双层词表：录音同步增量落盘本地 WAV，ASR 原文原子落盘后再分段并发润色，支持十几分钟连续口述与随时按 Esc 取消；纯文本 vocab.txt 同时注入上游实时 ASR 与下游 OpenAI 兼容 LLM，配置、历史与录音均保存在本地 ~/.config/echo/。</li>
+          <li>纯 Swift 原生轻量：基于 AppKit、Foundation、AVAudioEngine 与 Carbon 构建，无需完整 Xcode，零外部包依赖，不引入重型本地常驻守护进程，配 255 项离线测试与架构依赖守卫。</li>
+          <li>不抢焦点、不污染剪贴板：非激活浮窗胶囊展示实时声波与状态；自动粘贴前复核前台应用 PID 与 50ms 密码输入框探测（AX），为临时剪贴板打上瞬态与本机专属（.currentHostOnly）标记，粘贴后自动恢复原内容。</li>
+          <li>长口述不丢稿与直出英文：录音同步增量落盘本地 WAV，ASR 原文原子落盘后再分段并发润色，支持中英口述直出英文与十几分钟连续口述（随时按 Esc 取消）；纯文本 vocab.txt 同时注入上游实时 ASR 与下游 OpenAI 兼容 LLM，配置、历史与录音均保存在本地 ~/.config/echo/。</li>
         </ul>
         <ul class="stack" aria-label="技术栈">
           <li>Swift</li><li>macOS 14+</li><li>AppKit / Carbon</li><li>AVAudioEngine</li><li>Qwen3-ASR Realtime</li><li>OpenAI-compatible LLM</li>
@@ -114,7 +114,7 @@
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          1
+          58
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#f05138"></span>Swift
@@ -122,28 +122,28 @@
           </div>
         </footer>
       </article>
-      <article class="card" id="paseo-antigravity">
+      <article class="card card-featured" id="paseo-antigravity">
         <header class="card-head">
           <h3><a href="https://github.com/robbin/paseo-antigravity" target="_blank" rel="noopener">paseo-antigravity</a></h3>
           <a class="anchor" href="#paseo-antigravity" aria-label="复制 paseo-antigravity 的链接" title="本项目链接">#</a>
-          
+          <span class="badge">精选</span>
         </header>
         <p class="tagline">让 Paseo 里的 Antigravity 编程 Agent 更可靠：长会话不轻易中断，停止、恢复和额度查询都有据可查。</p>
         <ul class="highlights">
-          <li>基于 Paseo 官方 ACP SDK 封装 Google 官方 agy CLI，补强取消超时、子进程清理、大段历史恢复与电脑睡眠唤醒处理，并保留底层错误原因。</li>
-          <li>可选的 SSE 停滞恢复默认关闭；开启后保护前台工具、待审批与已观测到的未完成后台任务，仅在满足安全条件时取消并尝试续接，不盲目重放原始用户请求。</li>
-          <li>通过官方 agy /usage 命令展示套餐额度，支持实时开关；沿用已有 CLI 登录，不提取 OAuth 凭据、不读取私有会话数据库，也不调用私有接口。</li>
+          <li>基于 Paseo 官方 ACP SDK 封装 Google 官方 agy CLI，补强取消超时、POSIX 进程组与 Windows Job Object 清理、大段历史恢复、原生 wire steer 与电脑睡眠唤醒处理，并保留底层错误原因。</li>
+          <li>可选的 SSE 停滞恢复、Paseo MCP 懒加载代理与本地 Swarm Board 监控均默认关闭；开启后保护前台工具、待审批、提问卡片与未完成后台／Swarm 任务，仅在安全条件满足时取消并尝试续接，不盲目重放原始用户请求。</li>
+          <li>通过官方 agy /usage 命令展示套餐额度并支持实时开关，沿用已有 CLI 登录而不碰私有数据库；离线双 SDK 测试套件在 Linux、macOS 与 Windows CI 强制全量逐文件覆盖率门禁。</li>
         </ul>
         <ul class="stack" aria-label="技术栈">
           <li>TypeScript</li><li>Paseo Plugin</li><li>ACP</li><li>Antigravity CLI</li>
         </ul>
         <footer class="card-foot">
           <a class="meta-link" href="https://github.com/robbin/paseo-antigravity" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        
+        <a class="meta-link" href="https://paseo.sh/plugins/robbin/better-paseo-antigravity" target="_blank" rel="noopener">Paseo 插件页<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          72
+          74
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#3178c6"></span>TypeScript
@@ -173,7 +173,7 @@
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          102
+          104
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#f1e05a"></span>JavaScript
@@ -202,7 +202,7 @@
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          103
+          105
         </span>
           <span class="stat" title="主要语言">
           <span class="lang-dot" style="--lang-color:#3572a5"></span>Python
@@ -231,7 +231,7 @@
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-          228
+          229
         </span>
           </div>
         </footer>

@@ -9,10 +9,17 @@ on:
       - "projects.json"
       - "build.mjs"
       - ".github/workflows/deploy.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "assets/**"
+      - "projects.json"
+      - "build.mjs"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 concurrency:
-  group: deploy-site
+  group: deploy-site-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -20,11 +27,36 @@ permissions:
   deployments: write
 
 jobs:
-  deploy:
+  validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Validate schema and render offline HTML
+        run: node build.mjs --offline
+
+      - name: Ensure committed index.html matches projects.json
+        run: git diff --exit-code index.html
+
+  deploy:
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v6

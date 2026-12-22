@@ -2,7 +2,7 @@
 
 范凯（Robbin）的项目展示页。纯静态单页，中文，支持深浅色（`prefers-color-scheme`），响应式。
 
-`projects.json` 是唯一数据源；`build.mjs` 用匿名 GitHub API 刷新 star 数和主语言，并把数据渲染成静态 `index.html`。页面运行时**不发任何请求**（无 fetch、无框架、无第三方依赖）。
+`projects.json` 是唯一数据源；`build.mjs` 先校验 schema 与本地静态资源，再用匿名 GitHub API 刷新 star 数和主语言，并把数据渲染成静态 `index.html`。页面本身无前端框架、无客户端 API 请求（仅在 `<head>` 内嵌 Google Analytics 统计脚本）。
 
 ## 目录结构
 
@@ -25,7 +25,7 @@ node build.mjs --offline  # 跳过网络，直接用 projects.json 渲染
 ```
 
 - 只使用 Node 内置模块（Node 18+，当前在 Node 22 验证），没有 `package.json`，无需 `npm install`。
-- 匿名访问 `api.github.com`，限额 60 次/小时/IP，本项目 7 个仓库足够。
+- 匿名访问 `api.github.com`，限额 60 次/小时/IP，本项目 8 个仓库足够。
 - 某个仓库请求失败时**保留 `projects.json` 里已有的 star / language**，不写 0、不编造；字段缺失时卡片自动不显示该项，构建继续。加 `--offline` 可以在无法联网时稳定出页。
 - 每次成功构建会把最新数据写回 `projects.json`；该文件应与 `index.html` 一起提交。
 
@@ -57,8 +57,8 @@ python3 -m http.server 8000
 
 | 字段 | 说明 |
 | --- | --- |
-| `id` | 唯一标识，用于锚点；建议与仓库名一致 |
-| `name` | 卡片标题 |
+| `id` | 唯一标识，建议与仓库名一致 |
+| `name` | 卡片标题及页面锚点（`#<name>`），保持稳定以避免破坏外部锚点链接 |
 | `repo` | `owner/name`，构建时据此取 star 和主语言，并生成 GitHub 链接 |
 | `featured` | 可选，`true` 显示“精选”标识 |
 | `tagline` | 一句话：解决什么问题 |

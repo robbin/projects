@@ -8,7 +8,7 @@
 //
 // No dependencies. Anonymous GitHub API access (60 requests/hour per IP).
 
-import { readFile, writeFile } from "node:fs/promises";
+import { access, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -19,6 +19,79 @@ const API = "https://api.github.com/repos/";
 
 const offline = process.argv.includes("--offline");
 const data = JSON.parse(await readFile(DATA_FILE, "utf8"));
+
+// ---------------------------------------------------------------------------
+// 0. Schema & asset validation
+// ---------------------------------------------------------------------------
+
+function validateData(doc) {
+  const errors = [];
+  const nonEmpty = (v) => typeof v === "string" && v.trim().length > 0;
+  const isHttpsUrl = (v) => {
+    try {
+      const u = new URL(v);
+      return u.protocol === "https:";
+    } catch {
+      return false;
+    }
+  };
+  if (!doc || typeof doc !== "object") throw new Error("projects.json must be an object");
+  for (const field of ["title", "domain", "identity", "description"]) {
+    if (!nonEmpty(doc.site?.[field])) errors.push(`site.${field} must be a non-empty string`);
+  }
+  if (!Array.isArray(doc.sections) || doc.sections.length === 0) {
+    errors.push("sections must be a non-empty array");
+  }
+  const seenSectionIds = new Set();
+  const seenProjectIds = new Set();
+  const seenAnchors = new Set();
+  for (const section of doc.sections ?? []) {
+    if (!nonEmpty(section?.id)) errors.push("section.id is required");
+    else if (seenSectionIds.has(section.id)) errors.push(`duplicate section.id: ${section.id}`);
+    else seenSectionIds.add(section.id);
+    if (!nonEmpty(section?.title)) errors.push(`section ${section?.id ?? "?"}: title is required`);
+    if (!Array.isArray(section?.projects) || section.projects.length === 0) {
+      errors.push(`section ${section?.id ?? "?"}: projects must be a non-empty array`);
+      continue;
+    }
+    for (const p of section.projects) {
+      const label = p?.id ?? p?.name ?? "?";
+      if (!nonEmpty(p?.id)) errors.push(`project ${label}: id is required`);
+      else if (seenProjectIds.has(p.id)) errors.push(`duplicate project.id: ${p.id}`);
+      else seenProjectIds.add(p.id);
+      if (!nonEmpty(p?.name)) errors.push(`project ${label}: name is required`);
+      else if (seenAnchors.has(p.name)) errors.push(`duplicate project anchor name: ${p.name}`);
+      else seenAnchors.add(p.name);
+      if (typeof p?.repo !== "string" || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(p.repo)) {
+        errors.push(`project ${label}: invalid repo '${p?.repo}'`);
+      }
+      if (typeof p?.featured !== "boolean") errors.push(`project ${label}: featured must be boolean`);
+      if (!nonEmpty(p?.tagline)) errors.push(`project ${label}: tagline is required`);
+      if (!Array.isArray(p?.highlights) || p.highlights.length === 0 || !p.highlights.every(nonEmpty)) {
+        errors.push(`project ${label}: highlights must be a non-empty string array`);
+      }
+      if (!Array.isArray(p?.stack) || !p.stack.every(nonEmpty)) {
+        errors.push(`project ${label}: stack must be a string array`);
+      }
+      for (const link of p?.links ?? []) {
+        if (!nonEmpty(link?.label) || !isHttpsUrl(link?.href)) {
+          errors.push(`project ${label}: invalid link ${JSON.stringify(link)}`);
+        }
+      }
+      if (p?.stars !== undefined && (!Number.isInteger(p.stars) || p.stars < 0)) {
+        errors.push(`project ${label}: stars must be a non-negative integer`);
+      }
+    }
+  }
+  if (errors.length > 0) {
+    throw new Error(`Invalid projects.json:\n- ${errors.join("\n- ")}`);
+  }
+}
+
+validateData(data);
+for (const asset of ["assets/style.css", "assets/favicon.png"]) {
+  await access(join(ROOT, asset));
+}
 
 // ---------------------------------------------------------------------------
 // 1. GitHub metadata
