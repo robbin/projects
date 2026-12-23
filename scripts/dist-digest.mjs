@@ -21,14 +21,14 @@ function collectFiles(rootDir, currentDir = rootDir, out = []) {
     const fullPath = join(currentDir, name);
     const stat = lstatSync(fullPath);
     if (stat.isSymbolicLink()) {
-      throw new Error(`产物不得包含符号链接: ${relative(rootDir, fullPath)}`);
+      throw new Error(`Artifact must not contain symlinks: ${relative(rootDir, fullPath)}`);
     }
     if (stat.isDirectory()) {
       collectFiles(rootDir, fullPath, out);
     } else if (stat.isFile()) {
       out.push(fullPath);
     } else {
-      throw new Error(`产物必须为普通文件: ${relative(rootDir, fullPath)}`);
+      throw new Error(`Artifact entries must be regular files: ${relative(rootDir, fullPath)}`);
     }
   }
   return out;
@@ -40,10 +40,10 @@ export function directorySha256(directory) {
   try {
     rootStat = lstatSync(targetDir);
   } catch {
-    throw new Error(`目标目录不存在: ${targetDir}`);
+    throw new Error(`Target directory does not exist: ${targetDir}`);
   }
   if (!rootStat.isDirectory() || rootStat.isSymbolicLink()) {
-    throw new Error(`目标目录不存在或为符号链接: ${targetDir}`);
+    throw new Error(`Target path is not a regular directory: ${targetDir}`);
   }
 
   const files = collectFiles(targetDir);
@@ -52,7 +52,7 @@ export function directorySha256(directory) {
     .sort((a, b) => Buffer.compare(Buffer.from(a, "utf8"), Buffer.from(b, "utf8")));
 
   if (relPaths.length === 0) {
-    throw new Error("空目录不能生成产物摘要");
+    throw new Error("Cannot compute digest for an empty directory");
   }
 
   const digest = createHash("sha256");
@@ -69,12 +69,12 @@ export function verifyDirectorySha256(directory, expected) {
   const actual = directorySha256(directory);
   if (expected !== undefined) {
     if (typeof expected !== "string" || !SHA256_RE.test(expected)) {
-      throw new Error("预期 SHA-256 缺失或格式无效，禁止部署");
+      throw new Error("Expected SHA-256 is missing or invalid; aborting deploy");
     }
     const actualBuf = Buffer.from(actual, "hex");
     const expectedBuf = Buffer.from(expected, "hex");
     if (!timingSafeEqual(actualBuf, expectedBuf)) {
-      throw new Error(`dist SHA-256 不一致，禁止部署 (expected=${expected}, actual=${actual})`);
+      throw new Error(`dist SHA-256 mismatch; aborting deploy (expected=${expected}, actual=${actual})`);
     }
   }
   return actual;
@@ -89,19 +89,19 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === "--expect") {
       if (i + 1 >= argv.length) {
-        throw new Error("--expect 缺少 SHA-256 参数");
+        throw new Error("--expect requires a SHA-256 value");
       }
       expect = argv[i + 1];
       i += 1;
     } else if (arg.startsWith("--expect=")) {
       expect = arg.slice("--expect=".length);
     } else if (arg.startsWith("-")) {
-      throw new Error(`未知参数: ${arg}`);
+      throw new Error(`Unknown argument: ${arg}`);
     } else if (!dirSet) {
       directory = arg;
       dirSet = true;
     } else {
-      throw new Error(`多余的位置参数: ${arg}`);
+      throw new Error(`Unexpected positional argument: ${arg}`);
     }
   }
   return { directory, expect };

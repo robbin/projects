@@ -1,46 +1,52 @@
 # projects.fankai.me
 
-范凯（Robbin）的项目展示页。纯静态单页，中文，支持深浅色（`prefers-color-scheme`），响应式。
+English | [简体中文](README.zh-CN.md)
 
-`projects.json` 是唯一数据源；`build.mjs` 先校验 schema 与本地静态资源，再用匿名 GitHub API 刷新 star 数和主语言，并把数据渲染成静态 `index.html`。页面本身无前端框架、无客户端 API 请求（仅在 `<head>` 内嵌 Google Analytics 统计脚本）。
+Open-source project showcase for Robbin Fan (Fan Kai). A pure static bilingual site—English by default (`/`), with one-click switching to Simplified Chinese (`/zh-CN/`)—responsive, and supporting automatic light/dark mode (`prefers-color-scheme`).
 
-## 目录结构
+`projects.json` is the single source of truth. `build.mjs` validates the bilingual schema and local assets, refreshes star counts and primary languages via the public GitHub API, and renders static `index.html` and `zh-CN/index.html`. The pages use no frontend framework and make no client-side API requests (only the embedded Google Analytics tag and a tiny hash-preserving language-switch helper).
+
+## Directory Structure
 
 ```text
 .
-├── projects.json      # 站点文案 + 项目数据（唯一需要改的数据文件）
-├── build.mjs          # 构建脚本：拉 GitHub 元数据 + 渲染 index.html
-├── index.html         # 构建产物（生成，勿手改）
-├── assets/style.css   # 样式（含浅色 / 深色主题）
-├── scripts/           # 产物 SHA-256 摘要校验脚本
-├── tests/             # 离线单元测试
-├── shots/             # 截图：desktop.png (1280) / mobile.png (390)
-├── NOTES.md           # README 与简报描述的差异记录
-└── README.md
+├── projects.json      # Bilingual site copy and project metadata (single source of truth)
+├── build.mjs          # Build script: fetch GitHub metadata and render EN / zh-CN pages
+├── index.html         # Generated English landing page (do not hand-edit)
+├── zh-CN/index.html   # Generated Simplified Chinese page (do not hand-edit)
+├── assets/style.css   # Editorial stylesheet (light & dark themes)
+├── assets/favicon.png # Site favicon
+├── scripts/           # Publish directory SHA-256 digest & verification CLI
+├── tests/             # Offline unit tests
+├── LICENSE            # MIT license for code
+├── README.md          # English documentation (default)
+└── README.zh-CN.md    # Simplified Chinese documentation
 ```
 
-## 构建
+## Build
 
 ```bash
-node build.mjs            # 拉取 star / 主语言，然后生成 index.html
-node build.mjs --offline  # 跳过网络，直接用 projects.json 渲染
+node build.mjs            # Fetch star counts / primary languages, then render both pages
+node build.mjs --offline  # Skip network calls and render directly from projects.json
 ```
 
-- 只使用 Node 内置模块（Node 18+，当前在 Node 22 验证），没有 `package.json`，无需 `npm install`。
-- 匿名访问 `api.github.com`，限额 60 次/小时/IP，本项目 8 个仓库足够。
-- 某个仓库请求失败时**保留 `projects.json` 里已有的 star / language**，不写 0、不编造；字段缺失时卡片自动不显示该项，构建继续。加 `--offline` 可以在无法联网时稳定出页。
-- 每次成功构建会把最新数据写回 `projects.json`；该文件应与 `index.html` 一起提交。
+- Uses Node.js built-in modules only (Node 18+, verified on Node 22). No `package.json`, no `npm install`.
+- Queries `api.github.com` anonymously (60 requests/hour per IP, plenty for 8 repositories).
+- If a repository request fails, the build keeps the cached `stars` / `language` in `projects.json` instead of writing `0` or fabricating data; missing fields are simply omitted. Use `--offline` for reproducible builds without network access.
+- Each online build writes refreshed metadata back to `projects.json`; commit `projects.json`, `index.html`, and `zh-CN/index.html` together.
 
-## 本地预览
+## Local Preview & Tests
 
 ```bash
+node --test tests/*.test.mjs
 python3 -m http.server 8000
-# 打开 http://localhost:8000/
+# English (default): http://localhost:8000/
+# Simplified Chinese: http://localhost:8000/zh-CN/
 ```
 
-## 加项目
+## Adding a Project
 
-编辑 `projects.json`，在对应 `sections[].projects` 里加一项：
+Add an entry under `sections[].projects` in `projects.json`:
 
 ```json
 {
@@ -48,74 +54,86 @@ python3 -m http.server 8000
   "name": "example",
   "repo": "robbin/example",
   "featured": false,
-  "tagline": "一句话说明解决什么问题。",
-  "highlights": ["亮点 1", "亮点 2", "亮点 3"],
+  "tagline": {
+    "en": "One-sentence summary of what the project solves.",
+    "zh": "一句话说明解决什么问题。"
+  },
+  "highlights": {
+    "en": ["Highlight 1", "Highlight 2", "Highlight 3"],
+    "zh": ["亮点 1", "亮点 2", "亮点 3"]
+  },
   "stack": ["Node.js", "SQLite"],
-  "links": [{ "label": "在线站点", "href": "https://example.com/" }],
+  "links": [
+    {
+      "label": { "en": "Website", "zh": "在线站点" },
+      "href": "https://example.com/"
+    }
+  ],
   "stars": 0,
   "language": null
 }
 ```
 
-| 字段 | 说明 |
+| Field | Description |
 | --- | --- |
-| `id` | 唯一标识，建议与仓库名一致 |
-| `name` | 卡片标题及页面锚点（`#<name>`），保持稳定以避免破坏外部锚点链接 |
-| `repo` | `owner/name`，构建时据此取 star 和主语言，并生成 GitHub 链接 |
-| `featured` | 可选，`true` 显示“精选”标识 |
-| `tagline` | 一句话：解决什么问题 |
-| `highlights` | 2–3 条亮点，纯文本 |
-| `stack` | 技术栈标签数组 |
-| `links` | 可选，额外链接（在线站点、文档等） |
-| `stars` / `language` | 构建时自动覆盖；`language` 为 `null` 时隐藏语言 |
+| `id` | Unique identifier, typically matching the repository name |
+| `name` | Card title and page anchor (`#<name>`); keep stable to avoid breaking external links |
+| `repo` | `owner/name`, used to fetch GitHub stars/language and build the repository URL |
+| `featured` | Boolean; `true` shows the Featured badge and accent border |
+| `tagline` | `{ en, zh }` one-sentence summary |
+| `highlights` | `{ en, zh }` arrays of 2–4 plain-text highlights |
+| `stack` | Array of technology stack labels |
+| `links` | Optional extra links; `label` is `{ en, zh }`, `href` can be a shared `https://` URL or `{ en, zh }` URLs |
+| `stars` / `language` | Updated automatically on online builds; `null` language is hidden |
 
-新增整个分区则在 `sections` 里加一项：`id`、`title`、`description`、`projects`。
+To add a new section, append an entry with `id`, `title` (`{ en, zh }`), `description` (`{ en, zh }`), and `projects` to `sections`.
 
-站点标题、身份介绍、顶部导航和社交图标在 `projects.json` 的 `site` 字段里。社交图标目前支持 `x`、`youtube`、`github`（内联 SVG 在 `build.mjs` 的 `ICONS` 中）。
+Site title, bio, header navigation, footer links, and social icons live under `site` in `projects.json`. Social icons currently support `x`, `youtube`, and `github` (inline SVGs in `ICONS` inside `build.mjs`).
 
-改完重新跑 `node build.mjs`，提交 `projects.json` 和 `index.html`。
+After editing, run `node build.mjs` and commit `projects.json`, `index.html`, and `zh-CN/index.html`.
 
-## 截图
+## Screenshots
 
 ```bash
 python3 -m http.server 8123 &
 python3 - <<'PY'
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="chrome")  # 或去掉 channel 用 playwright 自带 chromium
-    for name, width, height, scale in [("desktop", 1280, 900, 1), ("mobile", 390, 844, 2)]:
-        ctx = b.new_context(viewport={"width": width, "height": height}, device_scale_factor=scale)
-        page = ctx.new_page()
-        page.goto("http://127.0.0.1:8123/", wait_until="networkidle")
-        page.screenshot(path=f"shots/{name}.png", full_page=True)
-        ctx.close()
+    b = p.chromium.launch(channel="chrome")
+    for path, prefix in [("/", "en"), ("/zh-CN/", "zh")]:
+        for name, width, height, scale in [("desktop", 1280, 900, 1), ("mobile", 390, 844, 2)]:
+            ctx = b.new_context(viewport={"width": width, "height": height}, device_scale_factor=scale)
+            page = ctx.new_page()
+            page.goto(f"http://127.0.0.1:8123{path}", wait_until="networkidle")
+            page.screenshot(path=f"shots/{prefix}-{name}.png", full_page=True)
+            ctx.close()
     b.close()
 PY
 ```
 
-## Cloudflare Pages 发布
+## Cloudflare Pages Deployment
 
-| 项目 | 值 |
+| Item | Value |
 | --- | --- |
-| Pages 项目 | `fankai-projects` |
-| 默认域名 | `fankai-projects.pages.dev` |
-| 自定义域名 | `projects.fankai.me` |
-| 生产分支 | `main` |
-| 发布方式 | GitHub Actions（`cloudflare/wrangler-action`）自动部署到现有 Direct Upload 项目 |
+| Pages project | `fankai-projects` |
+| Default domain | `fankai-projects.pages.dev` |
+| Custom domain | `projects.fankai.me` |
+| Production branch | `main` |
+| Delivery | GitHub Actions (`cloudflare/wrangler-action`) to the Direct Upload project |
 
-### 自动发布（默认）
+### Automatic Deployment (Default)
 
-更新时先在本地运行 `node build.mjs` 刷新 GitHub 元数据，检查构建日志无失败回退后提交 `projects.json` 与 `index.html` 并推送到 `main`。GitHub Actions 工作流 `.github/workflows/deploy.yml` 会自动触发：
+Run `node build.mjs` locally to refresh GitHub metadata, verify there are no unexpected fallbacks, then commit `projects.json`, `index.html`, and `zh-CN/index.html` and push to `main`. `.github/workflows/deploy.yml` runs automatically:
 
-1. `verify` 阶段运行离线单测与 `node build.mjs --offline`，确保 `index.html` 与已提交的 `projects.json` 一致；仅将 `index.html` 与 `assets/` 组装到临时目录 `dist/`，记录目录 SHA-256 并上传为 `dist` artifact（PR 及非 `main` 分支仅执行验证）。
-2. `deploy` 阶段仅在 `main` 分支的 `push` 或手动 `workflow_dispatch` 时串行执行（`deploy-production` 并发组不取消在途发布），从当前提交稀疏检出校验脚本，下载 `dist` artifact 并复算 SHA-256，不一致或缺失则阻断。
-3. 核对通过后，使用仓库 Actions Secrets（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`）调用 Wrangler 将同一份已验证 artifact 部署到 `fankai-projects` 的 `main` 分支。
+1. `verify` executes offline unit tests and `node build.mjs --offline`, checks that committed `index.html` and `zh-CN/index.html` match `projects.json`, assembles `index.html`, `zh-CN/`, and `assets/` into `dist/`, records the deterministic directory SHA-256, and uploads `dist` as an artifact (PRs and non-`main` branches stop after verification).
+2. `deploy` runs serially on `main` pushes or manual `workflow_dispatch` (`deploy-production` concurrency group without cancelling in-flight deploys), sparse-checks out `scripts/dist-digest.mjs` from the workflow commit, downloads `dist`, and verifies its SHA-256 before deploying.
+3. Once verified, it deploys the exact artifact to the `main` branch of `fankai-projects` using repository secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
 
-本地也可用 `node scripts/dist-digest.mjs dist` 查看发布目录摘要。也支持在 GitHub Actions 页面通过 `workflow_dispatch` 手动触发重新发布。
+You can also inspect the digest locally with `node scripts/dist-digest.mjs dist`, or trigger a redeploy via `workflow_dispatch` in GitHub Actions.
 
-### 手动兜底发布
+### Manual Fallback Deployment
 
-如需绕过 GitHub Actions 从本机手动发布，只复制 `index.html` 与 `assets/` 到仓库外的专用发布目录后执行：
+To deploy manually from a local machine without GitHub Actions, copy only `index.html`, `zh-CN/`, and `assets/` into a clean directory outside the repository, then run:
 
 ```bash
 wrangler pages deploy /absolute/path/to/public \
@@ -125,8 +143,12 @@ wrangler pages deploy /absolute/path/to/public \
   --commit-dirty=false
 ```
 
-命令需从已提交且工作区干净的目录运行，并使用本机已有的 Cloudflare 授权，不要把凭据写入仓库。发布后可检查对应 deployment 的生产环境、提交 SHA 与状态，再核对 `projects.fankai.me` 的页面与静态资源。
+Run from a clean working tree with existing local Cloudflare credentials—never commit credentials to the repository. After deploying, verify the deployment SHA and live responses on `projects.fankai.me` and `projects.fankai.me/zh-CN/`.
 
-## 部署边界
+## Deployment Boundaries
 
-构建脚本不执行 `git push`、部署或 DNS 变更；自动发布工作流只部署静态页面，不改变域名绑定、账户权限或 Cloudflare Pages 项目配置。
+The build script never runs `git push`, deploys, or modifies DNS. The workflow only publishes static files and does not alter custom domains, account permissions, or Cloudflare Pages project settings.
+
+## License
+
+Code in this repository (build script, styles, verification scripts, and tests) is licensed under the [MIT License](LICENSE). Personal bio, project copy, and site content in `projects.json`, `index.html`, and `zh-CN/index.html` are all rights reserved.

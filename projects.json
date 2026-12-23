@@ -1,41 +1,74 @@
 {
   "site": {
-    "title": "开源项目 | 范凯说AI",
+    "title": {
+      "en": "Open Source Projects | Robbin Fan",
+      "zh": "开源项目 | 范凯说AI"
+    },
     "domain": "projects.fankai.me",
-    "identity": "2003 年创办 JavaEye，推动开源技术在中国开发者中的普及；曾任 CSDN、丁香园 CTO，带队打造服务上千万人的丁香医生在线问诊和上亿人使用的疫情地图。现在专注 AI 实践与课程，用 AI 创造价值，把个人能力经营成事业。",
+    "identity": {
+      "en": "Founded JavaEye in 2003, helping popularize open-source technology among Chinese developers. Former CTO of CSDN and DXY, where he led the online consultation platform serving tens of millions of users and the COVID-19 map used by over 100 million people. Now focused on AI engineering practice and courses—building practical tools and turning individual capability into durable products.",
+      "zh": "2003 年创办 JavaEye，推动开源技术在中国开发者中的普及；曾任 CSDN、丁香园 CTO，带队打造服务上千万人的丁香医生在线问诊和上亿人使用的疫情地图。现在专注 AI 实践与课程，用 AI 创造价值，把个人能力经营成事业。"
+    },
     "nav": [
       {
-        "label": "主站",
+        "label": {
+          "en": "Home",
+          "zh": "主站"
+        },
         "href": "https://fankai.me/"
       },
       {
-        "label": "新闻站",
+        "label": {
+          "en": "AI News",
+          "zh": "新闻站"
+        },
         "href": "https://aitimeline.news/"
       },
       {
-        "label": "课程站",
+        "label": {
+          "en": "Courses",
+          "zh": "课程站"
+        },
         "href": "https://fankaishuo.ai/"
       }
     ],
     "moreProjects": [
       {
-        "label": "Wanda Bot",
-        "href": "https://wandabot.app/"
+        "label": {
+          "en": "Wanda Bot",
+          "zh": "Wanda Bot"
+        },
+        "href": {
+          "en": "https://wandabot.app/",
+          "zh": "https://wandabot.app/zh-CN/"
+        }
       },
       {
-        "label": "AI Timeline",
+        "label": {
+          "en": "AI Timeline",
+          "zh": "AI Timeline"
+        },
         "href": "https://aitimeline.news/"
       },
       {
-        "label": "TopWriters",
+        "label": {
+          "en": "TopWriters",
+          "zh": "TopWriters"
+        },
         "href": "https://topwriters.me/"
       },
       {
-        "label": "AI 教程",
+        "label": {
+          "en": "AI Courses",
+          "zh": "AI 教程"
+        },
         "href": "https://fankaishuo.ai/"
       },
       {
-        "label": "个人主站",
+        "label": {
+          "en": "Personal Site",
+          "zh": "个人主站"
+        },
         "href": "https://fankai.me/"
       }
     ],
@@ -56,25 +89,44 @@
         "icon": "github"
       }
     ],
-    "description": "范凯（Robbin）的开源项目合集：近期的 AI Agent 工程实践，以及 JavaEye 等手写代码年代的经典 Ruby 项目。"
+    "description": {
+      "en": "Open-source projects by Robbin Fan (Fan Kai): recent AI & Agent engineering work alongside classic hand-written Ruby projects from the JavaEye era.",
+      "zh": "范凯（Robbin）的开源项目合集：近期的 AI Agent 工程实践，以及 JavaEye 等手写代码年代的经典 Ruby 项目。"
+    }
   },
   "sections": [
     {
       "id": "recent",
-      "title": "近期项目（AI / Agent）",
-      "description": "围绕 AI 与 Agent 的工程实践：本地 Agent 中枢、原生语音输入、手机远程调用、操作安卓，以及从旧应用里把数据取出来。",
+      "title": {
+        "en": "Recent Projects (AI / Agent)",
+        "zh": "近期项目（AI / Agent）"
+      },
+      "description": {
+        "en": "Engineering work around AI and coding agents: a local-first personal AI hub, native macOS voice dictation, agent reliability plugins, Android control, and local data recovery.",
+        "zh": "围绕 AI 与 Agent 的工程实践：本地 Agent 中枢、原生语音输入、手机远程调用、操作安卓，以及从旧应用里把数据取出来。"
+      },
       "projects": [
         {
           "id": "wanda",
           "name": "Wanda",
           "repo": "robbin/wanda",
           "featured": true,
-          "tagline": "属于你自己的本地个人 AI 助理：把长期记忆、专属技能、定时任务和个人知识库留在自己电脑里，手机 Telegram 与桌面 Paseo 共用同一颗大脑。",
-          "highlights": [
-            "个人资产留在本地，不被平台锁死：模型和客户端会不断换代，Wanda 把你的偏好、长期记忆、可检索对话归档、专属技能和个人知识库以明文文件保存在本地，随时可查、可改、可迁移。",
-            "不重复造轮子，双端各归其位：手机端用 Telegram 随时交代任务、接收定时播报并分话题并行聊，桌面端用 Paseo 专注处理复杂工作；底层直接复用本机已登录的 agy、Claude Code、Codex 或 Pi 订阅。",
-            "克制可控，单人主力可用：只响应白名单私聊并隔离凭据，支持多角色分身与定时巡检，技能和长期记忆调整先经你确认再落盘；不堆多平台网关，也坦诚说明本机权限边界。"
-          ],
+          "tagline": {
+            "en": "Your own local-first personal AI assistant: keep long-term memory, personal skills, scheduled tasks, and knowledge on your own machine, shared seamlessly across Telegram on mobile and Paseo on desktop.",
+            "zh": "属于你自己的本地个人 AI 助理：把长期记忆、专属技能、定时任务和个人知识库留在自己电脑里，手机 Telegram 与桌面 Paseo 共用同一颗大脑。"
+          },
+          "highlights": {
+            "en": [
+              "Own your personal data assets with zero platform lock-in: models and clients keep changing, while Wanda stores your preferences, long-term memory, searchable conversation archives, skills, and knowledge base as plain local files you can inspect, edit, and migrate anytime.",
+              "Don't reinvent the agent loop—keep each client in its lane: use Telegram on mobile for quick delegation, scheduled briefings, and parallel topic threads, and Paseo on desktop for focused deep work; underneath, it reuses your already signed-in agy, Claude Code, Codex, or Pi CLI.",
+              "Restrained, single-user ready, and transparent about boundaries: responds only to allowlisted private chats with isolated credentials, supports multi-role personas and scheduled check-ins, and asks before persisting memory or skill updates."
+            ],
+            "zh": [
+              "个人资产留在本地，不被平台锁死：模型和客户端会不断换代，Wanda 把你的偏好、长期记忆、可检索对话归档、专属技能和个人知识库以明文文件保存在本地，随时可查、可改、可迁移。",
+              "不重复造轮子，双端各归其位：手机端用 Telegram 随时交代任务、接收定时播报并分话题并行聊，桌面端用 Paseo 专注处理复杂工作；底层直接复用本机已登录的 agy、Claude Code、Codex 或 Pi 订阅。",
+              "克制可控，单人主力可用：只响应白名单私聊并隔离凭据，支持多角色分身与定时巡检，技能和长期记忆调整先经你确认再落盘；不堆多平台网关，也坦诚说明本机权限边界。"
+            ]
+          },
           "stack": [
             "TypeScript",
             "Node.js 24+",
@@ -85,12 +137,24 @@
           ],
           "links": [
             {
-              "label": "官网",
-              "href": "https://wandabot.app/"
+              "label": {
+                "en": "Website",
+                "zh": "官网"
+              },
+              "href": {
+                "en": "https://wandabot.app/",
+                "zh": "https://wandabot.app/zh-CN/"
+              }
             },
             {
-              "label": "设计哲学",
-              "href": "https://github.com/robbin/wanda/blob/main/docs/PHILOSOPHY.zh-CN.md"
+              "label": {
+                "en": "Design Philosophy",
+                "zh": "设计哲学"
+              },
+              "href": {
+                "en": "https://github.com/robbin/wanda/blob/main/docs/PHILOSOPHY.md",
+                "zh": "https://github.com/robbin/wanda/blob/main/docs/PHILOSOPHY.zh-CN.md"
+              }
             }
           ],
           "stars": 137,
@@ -101,12 +165,22 @@
           "name": "Echo",
           "repo": "robbin/echo",
           "featured": true,
-          "tagline": "极简的 macOS 原生菜单栏语音输入工具：按快捷键开麦说话，自动去口癖并把干净文字贴回当前输入框，也支持中文口述直接输出地道英文。",
-          "highlights": [
-            "专为桌面重工作流打磨：把打字和口述拆开，只做几 MB 的纯 Swift 原生菜单栏挂件，不塞 Electron 也不替换系统输入法；支持短按长讲、长按松手即停并适配外置小键盘，高频指挥 AI 或连讲十几分钟都很跟手。",
-            "不抢焦点，不碰隐私红线：坚决不霸占系统 Fn 键、不申请「输入监控」权限，也不抓屏；录音浮窗不打断当前窗口输入，自动避开密码框，并在粘贴后恢复原有剪贴板。",
-            "长口述不丢稿，自带词表与 API Key：录音与识别原文先存本地，异常断线也能找回；一份纯文本个人词表同时纠正听写和润色专词；完全开源自带 Key 按实际用量付费，录音和历史只留在自己电脑。"
-          ],
+          "tagline": {
+            "en": "A minimal native macOS menu bar voice-to-text app: press a hotkey to speak, strip filler words automatically, paste clean text into the active input field, or dictate in Chinese and output idiomatic English directly.",
+            "zh": "极简的 macOS 原生菜单栏语音输入工具：按快捷键开麦说话，自动去口癖并把干净文字贴回当前输入框，也支持中文口述直接输出地道英文。"
+          },
+          "highlights": {
+            "en": [
+              "Built for heavy desktop workflows: separates dictation from typing as a few-megabyte pure Swift menu bar utility with zero Electron and no system IME replacement; supports tap-to-toggle for long dictations, hold-to-talk, and external keypads.",
+              "Never steals focus or crosses privacy boundaries: refuses to hijack the system Fn key, requests no Input Monitoring or screen recording permissions, uses a non-activating floating capsule, skips password fields, and restores your clipboard after pasting.",
+              "Recoverable long dictations with BYO keys and vocabulary: saves audio and raw transcripts locally first so disconnects never lose your words; a plain-text personal vocabulary improves both realtime ASR and LLM polishing, with all recordings staying on your Mac."
+            ],
+            "zh": [
+              "专为桌面重工作流打磨：把打字和口述拆开，只做几 MB 的纯 Swift 原生菜单栏挂件，不塞 Electron 也不替换系统输入法；支持短按长讲、长按松手即停并适配外置小键盘，高频指挥 AI 或连讲十几分钟都很跟手。",
+              "不抢焦点，不碰隐私红线：坚决不霸占系统 Fn 键、不申请「输入监控」权限，也不抓屏；录音浮窗不打断当前窗口输入，自动避开密码框，并在粘贴后恢复原有剪贴板。",
+              "长口述不丢稿，自带词表与 API Key：录音与识别原文先存本地，异常断线也能找回；一份纯文本个人词表同时纠正听写和润色专词；完全开源自带 Key 按实际用量付费，录音和历史只留在自己电脑。"
+            ]
+          },
           "stack": [
             "Swift",
             "macOS 14+",
@@ -117,11 +191,17 @@
           ],
           "links": [
             {
-              "label": "Echo vs Typeless",
+              "label": {
+                "en": "Echo vs Typeless (ZH)",
+                "zh": "Echo vs Typeless"
+              },
               "href": "https://github.com/robbin/echo/blob/main/docs/echo-vs-typeless.md"
             },
             {
-              "label": "设计哲学",
+              "label": {
+                "en": "Design Philosophy (ZH)",
+                "zh": "设计哲学"
+              },
               "href": "https://github.com/robbin/echo/blob/main/docs/philosophy.md"
             }
           ],
@@ -133,12 +213,22 @@
           "name": "paseo-antigravity",
           "repo": "robbin/paseo-antigravity",
           "featured": false,
-          "tagline": "让 Paseo 里的 Antigravity 编程 Agent 更可靠：长会话不轻易中断，停止、恢复和额度查询都有据可查。",
-          "highlights": [
-            "基于 Paseo 官方 ACP SDK 封装 Google 官方 agy CLI，补强取消超时、POSIX 进程组与 Windows Job Object 清理、大段历史恢复、原生 wire steer 与电脑睡眠唤醒处理，并保留底层错误原因。",
-            "可选的 SSE 停滞恢复、Paseo MCP 懒加载代理与本地 Swarm Board 监控均默认关闭；开启后保护前台工具、待审批、提问卡片与未完成后台／Swarm 任务，仅在安全条件满足时取消并尝试续接，不盲目重放原始用户请求。",
-            "通过官方 agy /usage 命令展示套餐额度并支持实时开关，沿用已有 CLI 登录而不碰私有数据库；离线双 SDK 测试套件在 Linux、macOS 与 Windows CI 强制全量逐文件覆盖率门禁。"
-          ],
+          "tagline": {
+            "en": "Makes Antigravity coding agents inside Paseo reliable for long sessions: clean cancellation, guarded recovery, and transparent plan-quota tracking.",
+            "zh": "让 Paseo 里的 Antigravity 编程 Agent 更可靠：长会话不轻易中断，停止、恢复和额度查询都有据可查。"
+          },
+          "highlights": {
+            "en": [
+              "Wraps Google's official agy CLI on top of Paseo's official ACP SDK, hardening cancellation timeouts, POSIX process-group and Windows Job Object cleanup, large history replay, native wire steer, and sleep/wake recovery while preserving underlying error reasons.",
+              "Optional SSE stall recovery, Paseo MCP lazy-load proxy, and local Swarm Board monitoring all default to off; when enabled, guarded recovery protects foreground tools, pending approvals, question prompts, and active background/Swarm work instead of blindly replaying prompts.",
+              "Surfaces plan quotas via the official agy /usage command with a live toggle, reusing your existing CLI login without touching private databases; offline dual-SDK tests enforce full per-file coverage gates on Linux, macOS, and Windows CI."
+            ],
+            "zh": [
+              "基于 Paseo 官方 ACP SDK 封装 Google 官方 agy CLI，补强取消超时、POSIX 进程组与 Windows Job Object 清理、大段历史恢复、原生 wire steer 与电脑睡眠唤醒处理，并保留底层错误原因。",
+              "可选的 SSE 停滞恢复、Paseo MCP 懒加载代理与本地 Swarm Board 监控均默认关闭；开启后保护前台工具、待审批、提问卡片与未完成后台／Swarm 任务，仅在安全条件满足时取消并尝试续接，不盲目重放原始用户请求。",
+              "通过官方 agy /usage 命令展示套餐额度并支持实时开关，沿用已有 CLI 登录而不碰私有数据库；离线双 SDK 测试套件在 Linux、macOS 与 Windows CI 强制全量逐文件覆盖率门禁。"
+            ]
+          },
           "stack": [
             "TypeScript",
             "Paseo Plugin",
@@ -147,7 +237,10 @@
           ],
           "links": [
             {
-              "label": "Paseo 插件页",
+              "label": {
+                "en": "Paseo Plugin Page",
+                "zh": "Paseo 插件页"
+              },
               "href": "https://paseo.sh/plugins/robbin/better-paseo-antigravity"
             }
           ],
@@ -159,13 +252,24 @@
           "name": "grokbot-local-agent",
           "repo": "robbin/grokbot-local-agent",
           "featured": false,
-          "tagline": "让 Grok Bot 把重活交给同机的 Pi Agent，任务干完后反过来把 Bot 叫醒；\n还能在 Telegram 上全程旁观 Pi 怎么干活。",
-          "highlights": [
-            "每个委派任务都有 ID、状态和产物目录，完成后只通过 webhook 发送 id、owner、state 和 exit_code，Bot 醒来后回读文件、核对结果再汇报。",
-            "对话轮次可能早已结束，通知只是延迟优化，磁盘状态才是唯一事实来源；漏掉 webhook 时用 pi-task pending 补收，而不是重跑任务。",
-            "给任务记录派发者 owner，pending 和 ack 都按 owner 过滤，避免多个 Bot 互相汇报别人的工作。",
-            "可选的 Telegram 旁观模块：每个 Pi 会话在手机上一条滚动更新的进度消息，回复结束另发最终结果全文；只发不收，推送前自动遮蔽疑似密钥。"
-          ],
+          "tagline": {
+            "en": "Hand heavy work from Grok Bot to a co-located Pi Agent and wake the Bot back up when done;\noptionally follow Pi's live progress on Telegram.",
+            "zh": "让 Grok Bot 把重活交给同机的 Pi Agent，任务干完后反过来把 Bot 叫醒；\n还能在 Telegram 上全程旁观 Pi 怎么干活。"
+          },
+          "highlights": {
+            "en": [
+              "Each delegated task gets its own ID, state, and artifact directory; upon completion, the webhook sends only id, owner, state, and exit_code so the Bot wakes up, reads disk files, verifies results, and reports back.",
+              "Disk state is the single source of truth while webhooks act purely as a latency optimization; if a webhook is missed, pi-task pending collects the result instead of re-running the job.",
+              "Records the dispatching owner on every task and filters pending/ack by owner so multiple bots never report each other's work.",
+              "Optional Telegram spectator module: one live-updating progress message per Pi session plus the full final output when done—outbound-only, with automatic redaction of suspected secrets before sending."
+            ],
+            "zh": [
+              "每个委派任务都有 ID、状态和产物目录，完成后只通过 webhook 发送 id、owner、state 和 exit_code，Bot 醒来后回读文件、核对结果再汇报。",
+              "对话轮次可能早已结束，通知只是延迟优化，磁盘状态才是唯一事实来源；漏掉 webhook 时用 pi-task pending 补收，而不是重跑任务。",
+              "给任务记录派发者 owner，pending 和 ack 都按 owner 过滤，避免多个 Bot 互相汇报别人的工作。",
+              "可选的 Telegram 旁观模块：每个 Pi 会话在手机上一条滚动更新的进度消息，回复结束另发最终结果全文；只发不收，推送前自动遮蔽疑似密钥。"
+            ]
+          },
           "stack": [
             "Node.js 22+",
             "Pi RPC",
@@ -182,12 +286,22 @@
           "name": "android-adb-control",
           "repo": "robbin/android-adb-control",
           "featured": false,
-          "tagline": "给 Agent 的安卓手机操作技能：先看界面，再走一步，验证结果后才决定下一步。",
-          "highlights": [
-            "纯指令型 Agent Skill，不是 MCP Server 或后台服务；Pi、Codex CLI、Claude Code 和 OpenCode 共用同一份 SKILL.md 与参考文档。",
-            "默认限制 30 次设备状态变更和 5 分钟，发送、购买、删除、安装等动作必须单独授权，发送状态不明时不会自动重发。",
-            "明确不碰锁屏、验证码、支付验证和企业策略，也不做无人值守监控；截图和 UI XML 可能带隐私，交云端模型前要先确认数据策略。"
-          ],
+          "tagline": {
+            "en": "An instruction-only Agent Skill for controlling Android phones via ADB: observe the screen, perform one step, verify the outcome, then decide what's next.",
+            "zh": "给 Agent 的安卓手机操作技能：先看界面，再走一步，验证结果后才决定下一步。"
+          },
+          "highlights": {
+            "en": [
+              "Pure instruction-based Agent Skill—not an MCP server or background daemon; Pi, Codex CLI, Claude Code, and OpenCode share the same SKILL.md and reference docs.",
+              "Capped by default at 30 device state changes and 5 minutes; send, purchase, delete, and install actions require explicit approval, and uncertain sends are never retried automatically.",
+              "Explicitly stays out of lock screens, CAPTCHAs, payment verification, enterprise policies, and unattended monitoring; warns that screenshots and UI XML may contain private data before sending them to cloud models."
+            ],
+            "zh": [
+              "纯指令型 Agent Skill，不是 MCP Server 或后台服务；Pi、Codex CLI、Claude Code 和 OpenCode 共用同一份 SKILL.md 与参考文档。",
+              "默认限制 30 次设备状态变更和 5 分钟，发送、购买、删除、安装等动作必须单独授权，发送状态不明时不会自动重发。",
+              "明确不碰锁屏、验证码、支付验证和企业策略，也不做无人值守监控；截图和 UI XML 可能带隐私，交云端模型前要先确认数据策略。"
+            ]
+          },
           "stack": [
             "Agent Skill",
             "ADB",
@@ -203,12 +317,22 @@
           "name": "wechat-exporter",
           "repo": "robbin/wechat-exporter",
           "featured": false,
-          "tagline": "把 macOS 微信 4.x 的 SQLCipher 本地库恢复成标准 SQLite，用来导出自己的聊天记录和联系人。",
-          "highlights": [
-            "原来依赖的上游项目已下线，仓库改成一套可执行的实现规范：页面布局、密钥派生与 HMAC、逐页解密、WAL 处理和验收标准，Agent 可以据此从零写工具。",
-            "验收要求全页 HMAC、独立内容比对和逐库结论，只看文件头、表名或 integrity_check 不算恢复成功；未覆盖的版本差异必须明说。",
-            "产物是明文 SQLite，不是整理好的聊天文本，正文编码、联系人与附件关联仍需后续处理；也只覆盖客户端 db_storage 中实际存在的记录。"
-          ],
+          "tagline": {
+            "en": "An executable specification for recovering authorized local macOS WeChat 4.x SQLCipher databases into standard SQLite to export your own chat history and contacts.",
+            "zh": "把 macOS 微信 4.x 的 SQLCipher 本地库恢复成标准 SQLite，用来导出自己的聊天记录和联系人。"
+          },
+          "highlights": {
+            "en": [
+              "After the original upstream tool went offline, the repository shifted to a self-contained implementation spec—covering page layout, key derivation & HMAC, page-by-page decryption, WAL handling, and acceptance criteria so coding agents can build the pipeline from scratch.",
+              "Acceptance requires full-page HMAC checks, independent content verification, and per-database verdicts—file headers, table names, or integrity_check alone don't count, and untested client version differences must be called out explicitly.",
+              "Outputs plaintext SQLite rather than formatted chat logs; body decoding, contact mapping, and attachment resolution remain downstream steps, and scope is limited to records present in local db_storage."
+            ],
+            "zh": [
+              "原来依赖的上游项目已下线，仓库改成一套可执行的实现规范：页面布局、密钥派生与 HMAC、逐页解密、WAL 处理和验收标准，Agent 可以据此从零写工具。",
+              "验收要求全页 HMAC、独立内容比对和逐库结论，只看文件头、表名或 integrity_check 不算恢复成功；未覆盖的版本差异必须明说。",
+              "产物是明文 SQLite，不是整理好的聊天文本，正文编码、联系人与附件关联仍需后续处理；也只覆盖客户端 db_storage 中实际存在的记录。"
+            ]
+          },
           "stack": [
             "Agent Skill",
             "SQLCipher",
@@ -223,20 +347,36 @@
     },
     {
       "id": "historical",
-      "title": "历史项目",
-      "description": "手工写代码的年代留下来的两个 Ruby 项目，以及一篇关于 ORM 缓存的设计模式文章。",
+      "title": {
+        "en": "Historical Projects",
+        "zh": "历史项目"
+      },
+      "description": {
+        "en": "Two Ruby projects from the hand-coded era, along with a classic write-up on ORM caching design patterns.",
+        "zh": "手工写代码的年代留下来的两个 Ruby 项目，以及一篇关于 ORM 缓存的设计模式文章。"
+      },
       "projects": [
         {
           "id": "javaeye3",
           "name": "javaeye3",
           "repo": "robbin/javaeye3",
           "featured": false,
-          "tagline": "JavaEye 社区网站的源代码，Ruby on Rails，2006–2013 年的中国技术社区。",
-          "highlights": [
-            "整个代码库约 7 万行 Ruby 与页面模板代码，Robbin 直接贡献了三万多行。",
-            "公开前移除了旧提交历史和一份含账号密码的敏感配置，源码本身已不再运行，保留下来是给手工写代码的年代留个记录。",
-            "附带《Web 应用的缓存设计模式》：从细颗粒度表设计和 n + 1 主键查询讲到 second_level_cache 二级对象缓存。"
-          ],
+          "tagline": {
+            "en": "Source code of the JavaEye developer community (Ruby on Rails), a pioneering Chinese tech community from 2006 to 2013.",
+            "zh": "JavaEye 社区网站的源代码，Ruby on Rails，2006–2013 年的中国技术社区。"
+          },
+          "highlights": {
+            "en": [
+              "Roughly 70,000 lines of Ruby and view templates in total, with over 30,000 lines written directly by Robbin.",
+              "Published as an archive after stripping old commit history and a credential-bearing config file—no longer runnable, preserved as a record of the hand-written code era.",
+              "Includes \"Web Application Caching Design Patterns\", walking through fine-grained schema design, n + 1 primary-key lookups, and second_level_cache object caching."
+            ],
+            "zh": [
+              "整个代码库约 7 万行 Ruby 与页面模板代码，Robbin 直接贡献了三万多行。",
+              "公开前移除了旧提交历史和一份含账号密码的敏感配置，源码本身已不再运行，保留下来是给手工写代码的年代留个记录。",
+              "附带《Web 应用的缓存设计模式》：从细颗粒度表设计和 n + 1 主键查询讲到 second_level_cache 二级对象缓存。"
+            ]
+          },
           "stack": [
             "Ruby on Rails 2.3",
             "MySQL",
@@ -244,7 +384,10 @@
           ],
           "links": [
             {
-              "label": "缓存设计模式",
+              "label": {
+                "en": "Caching Patterns (ZH)",
+                "zh": "缓存设计模式"
+              },
               "href": "https://github.com/robbin/javaeye3/blob/main/web_cache_strategy.md"
             }
           ],
@@ -256,12 +399,22 @@
           "name": "robbin_site",
           "repo": "robbin/robbin_site",
           "featured": false,
-          "tagline": "Robbin 当年的个人博客站，也是一份 ORM 缓存设计模式的教学级完整示例。",
-          "highlights": [
-            "Padrino（基于 Sinatra 的轻量框架，不是 Rails）配 ActiveRecord 和 memcached，约 2500 行 Ruby 与模板代码，跑在 thin / zbatery 上。",
-            "model 层大量使用 acts_as_cached 和 second_level_cache，把多表关联拆成主键查询加对象缓存，用减少磁盘 IO 换性能。",
-            "仓库里的 webcache.md 就是那篇缓存设计模式文章，配合代码可以直接对照阅读。"
-          ],
+          "tagline": {
+            "en": "Robbin's classic personal blog engine—and a complete teaching example of ORM caching design patterns.",
+            "zh": "Robbin 当年的个人博客站，也是一份 ORM 缓存设计模式的教学级完整示例。"
+          },
+          "highlights": {
+            "en": [
+              "Built with Padrino (a lightweight Sinatra-based framework, not Rails), ActiveRecord, and memcached—around 2,500 lines of Ruby and templates running on thin / zbatery.",
+              "Uses acts_as_cached and second_level_cache throughout the model layer, replacing multi-table joins with primary-key lookups plus object caching to cut disk I/O.",
+              "Ships with webcache.md right alongside the source so readers can study the caching write-up and working code side by side."
+            ],
+            "zh": [
+              "Padrino（基于 Sinatra 的轻量框架，不是 Rails）配 ActiveRecord 和 memcached，约 2500 行 Ruby 与模板代码，跑在 thin / zbatery 上。",
+              "model 层大量使用 acts_as_cached 和 second_level_cache，把多表关联拆成主键查询加对象缓存，用减少磁盘 IO 换性能。",
+              "仓库里的 webcache.md 就是那篇缓存设计模式文章，配合代码可以直接对照阅读。"
+            ]
+          },
           "stack": [
             "Ruby",
             "Padrino",
@@ -271,7 +424,10 @@
           ],
           "links": [
             {
-              "label": "缓存设计模式",
+              "label": {
+                "en": "Caching Patterns (ZH)",
+                "zh": "缓存设计模式"
+              },
               "href": "https://github.com/robbin/robbin_site/blob/master/webcache.md"
             }
           ],

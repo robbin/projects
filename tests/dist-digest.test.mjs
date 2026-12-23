@@ -40,7 +40,7 @@ test("computes deterministic sha256 and detects content or path changes", () => 
 
     writeFileSync(join(b, "index.html"), "<h1>changed</h1>\n");
     assert.notEqual(directorySha256(b), digestA);
-    assert.throws(() => verifyDirectorySha256(b, digestA), /不一致/);
+    assert.throws(() => verifyDirectorySha256(b, digestA), /mismatch/);
   });
 });
 
@@ -48,26 +48,26 @@ test("rejects empty directory, missing directory, and symlinks", () => {
   withTempDir((dir) => {
     const emptyDir = join(dir, "empty");
     mkdirSync(emptyDir);
-    assert.throws(() => directorySha256(emptyDir), /空目录/);
-    assert.throws(() => directorySha256(join(dir, "missing")), /不存在/);
+    assert.throws(() => directorySha256(emptyDir), /empty directory/);
+    assert.throws(() => directorySha256(join(dir, "missing")), /does not exist/);
 
     const withLink = join(dir, "with-link");
     mkdirSync(withLink);
     writeFileSync(join(withLink, "index.html"), "ok");
     symlinkSync(join(withLink, "index.html"), join(withLink, "link.html"));
-    assert.throws(() => directorySha256(withLink), /符号链接/);
+    assert.throws(() => directorySha256(withLink), /symlinks/);
 
     const dirLink = join(dir, "dir-link");
     symlinkSync(withLink, dirLink);
-    assert.throws(() => directorySha256(dirLink), /符号链接/);
+    assert.throws(() => directorySha256(dirLink), /not a regular directory/);
   });
 });
 
 test("rejects empty or invalid expected digest", () => {
   withTempDir((dir) => {
     writeFileSync(join(dir, "index.html"), "ok");
-    assert.throws(() => verifyDirectorySha256(dir, ""), /缺失或格式无效/);
-    assert.throws(() => verifyDirectorySha256(dir, "not-a-sha256"), /缺失或格式无效/);
+    assert.throws(() => verifyDirectorySha256(dir, ""), /missing or invalid/);
+    assert.throws(() => verifyDirectorySha256(dir, "not-a-sha256"), /missing or invalid/);
   });
 });
 

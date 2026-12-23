@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <!-- Google tag (gtag.js) -->
@@ -12,11 +12,18 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>开源项目 | 范凯说AI</title>
-  <meta name="description" content="范凯（Robbin）的开源项目合集：近期的 AI Agent 工程实践，以及 JavaEye 等手写代码年代的经典 Ruby 项目。">
+  <title>Open Source Projects | Robbin Fan</title>
+  <meta name="description" content="Open-source projects by Robbin Fan (Fan Kai): recent AI &amp; Agent engineering work alongside classic hand-written Ruby projects from the JavaEye era.">
   <link rel="icon" href="assets/favicon.png">
-  <meta property="og:title" content="开源项目 | 范凯说AI">
-  <meta property="og:description" content="范凯（Robbin）的开源项目合集：近期的 AI Agent 工程实践，以及 JavaEye 等手写代码年代的经典 Ruby 项目。">
+  <link rel="canonical" href="https://projects.fankai.me/">
+  <link rel="alternate" hreflang="en" href="https://projects.fankai.me/">
+  <link rel="alternate" hreflang="zh-CN" href="https://projects.fankai.me/zh-CN/">
+  <link rel="alternate" hreflang="x-default" href="https://projects.fankai.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Open Source Projects | Robbin Fan">
+  <meta property="og:description" content="Open-source projects by Robbin Fan (Fan Kai): recent AI &amp; Agent engineering work alongside classic hand-written Ruby projects from the JavaEye era.">
   <meta property="og:url" content="https://projects.fankai.me/">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="assets/style.css">
@@ -24,14 +31,18 @@
 <body>
   <header class="site-header">
     <div class="header-bar">
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">范</span>范凯<span class="brand-sep">/</span><span class="brand-en">Robbin</span></a>
-      <nav class="site-nav" aria-label="主站导航">
-        <a href="https://fankai.me/" target="_blank" rel="noopener">主站<span class="nav-arrow" aria-hidden="true">↗</span></a>
-        <a href="https://aitimeline.news/" target="_blank" rel="noopener">新闻站<span class="nav-arrow" aria-hidden="true">↗</span></a>
-        <a href="https://fankaishuo.ai/" target="_blank" rel="noopener">课程站<span class="nav-arrow" aria-hidden="true">↗</span></a>
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">范</span>Robbin<span class="brand-sep">/</span><span class="brand-en">范凯</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="https://fankai.me/" target="_blank" rel="noopener">Home<span class="nav-arrow" aria-hidden="true">↗</span></a>
+        <a href="https://aitimeline.news/" target="_blank" rel="noopener">AI News<span class="nav-arrow" aria-hidden="true">↗</span></a>
+        <a href="https://fankaishuo.ai/" target="_blank" rel="noopener">Courses<span class="nav-arrow" aria-hidden="true">↗</span></a>
       </nav>
-      <div class="social" aria-label="社交账号">
-        <a class="social-link" href="https://x.com/fankaishuoai" title="X" aria-label="X" target="_blank" rel="noopener">
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="Language">
+          <a class="lang-item is-active" href="./" lang="en" aria-current="page">EN</a><a class="lang-item" href="zh-CN/" lang="zh-CN" data-lang-switch>中文</a>
+        </nav>
+        <div class="social" aria-label="Social links">
+          <a class="social-link" href="https://x.com/fankaishuoai" title="X" aria-label="X" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
         <a class="social-link" href="https://www.youtube.com/@fankaishuoai" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener">
@@ -40,53 +51,54 @@
         <a class="social-link" href="https://github.com/robbin" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
         </a>
+        </div>
       </div>
     </div>
   </header>
 
   <section class="hero">
-    <p class="hero-kicker">PROJECTS · 开源项目</p>
-    <h1 class="hero-title">范凯 <span class="hero-en">Robbin</span></h1>
-    <p class="identity">2003 年创办 JavaEye，推动开源技术在中国开发者中的普及；曾任 CSDN、丁香园 CTO，带队打造服务上千万人的丁香医生在线问诊和上亿人使用的疫情地图。现在专注 AI 实践与课程，用 AI 创造价值，把个人能力经营成事业。</p>
+    <p class="hero-kicker">OPEN SOURCE · PROJECTS</p>
+    <h1 class="hero-title">Robbin <span class="hero-en">Fan</span></h1>
+    <p class="identity">Founded JavaEye in 2003, helping popularize open-source technology among Chinese developers. Former CTO of CSDN and DXY, where he led the online consultation platform serving tens of millions of users and the COVID-19 map used by over 100 million people. Now focused on AI engineering practice and courses—building practical tools and turning individual capability into durable products.</p>
     <dl class="hero-stats">
-      <div><dt>开源项目</dt><dd>8</dd></div>
+      <div><dt>Open Source</dt><dd>8</dd></div>
       <div><dt>GitHub Stars</dt><dd>1,460</dd></div>
-      <div><dt>近期 AI / Agent</dt><dd>6</dd></div>
+      <div><dt>Recent AI / Agent</dt><dd>6</dd></div>
     </dl>
   </section>
 
   <main>
     <section class="section" id="recent" aria-labelledby="recent-title">
       <div class="section-head">
-        <h2 id="recent-title"><span class="section-count">06</span>近期项目（AI / Agent）</h2>
-        <p class="section-desc">围绕 AI 与 Agent 的工程实践：本地 Agent 中枢、原生语音输入、手机远程调用、操作安卓，以及从旧应用里把数据取出来。</p>
+        <h2 id="recent-title"><span class="section-count">06</span>Recent Projects (AI / Agent)</h2>
+        <p class="section-desc">Engineering work around AI and coding agents: a local-first personal AI hub, native macOS voice dictation, agent reliability plugins, Android control, and local data recovery.</p>
       </div>
       <div class="list">
       <article class="card card-featured" id="Wanda">
         <header class="card-head">
           <h3><a href="https://github.com/robbin/wanda" target="_blank" rel="noopener">Wanda</a></h3>
-          <a class="anchor" href="#Wanda" aria-label="复制 Wanda 的链接" title="本项目链接">#</a>
-          <span class="badge">精选</span>
+          <a class="anchor" href="#Wanda" aria-label="Link to Wanda" title="Permalink to this project">#</a>
+          <span class="badge">Featured</span>
         </header>
-        <p class="tagline">属于你自己的本地个人 AI 助理：把长期记忆、专属技能、定时任务和个人知识库留在自己电脑里，手机 Telegram 与桌面 Paseo 共用同一颗大脑。</p>
+        <p class="tagline">Your own local-first personal AI assistant: keep long-term memory, personal skills, scheduled tasks, and knowledge on your own machine, shared seamlessly across Telegram on mobile and Paseo on desktop.</p>
         <ul class="highlights">
-          <li>个人资产留在本地，不被平台锁死：模型和客户端会不断换代，Wanda 把你的偏好、长期记忆、可检索对话归档、专属技能和个人知识库以明文文件保存在本地，随时可查、可改、可迁移。</li>
-          <li>不重复造轮子，双端各归其位：手机端用 Telegram 随时交代任务、接收定时播报并分话题并行聊，桌面端用 Paseo 专注处理复杂工作；底层直接复用本机已登录的 agy、Claude Code、Codex 或 Pi 订阅。</li>
-          <li>克制可控，单人主力可用：只响应白名单私聊并隔离凭据，支持多角色分身与定时巡检，技能和长期记忆调整先经你确认再落盘；不堆多平台网关，也坦诚说明本机权限边界。</li>
+          <li>Own your personal data assets with zero platform lock-in: models and clients keep changing, while Wanda stores your preferences, long-term memory, searchable conversation archives, skills, and knowledge base as plain local files you can inspect, edit, and migrate anytime.</li>
+          <li>Don&#39;t reinvent the agent loop—keep each client in its lane: use Telegram on mobile for quick delegation, scheduled briefings, and parallel topic threads, and Paseo on desktop for focused deep work; underneath, it reuses your already signed-in agy, Claude Code, Codex, or Pi CLI.</li>
+          <li>Restrained, single-user ready, and transparent about boundaries: responds only to allowlisted private chats with isolated credentials, supports multi-role personas and scheduled check-ins, and asks before persisting memory or skill updates.</li>
         </ul>
-        <ul class="stack" aria-label="技术栈">
+        <ul class="stack" aria-label="Tech stack">
           <li>TypeScript</li><li>Node.js 24+</li><li>agy / Claude / Codex / Pi</li><li>ACP / MCP</li><li>SQLite FTS5</li><li>Telegram / Paseo</li>
         </ul>
         <footer class="card-foot">
           <a class="meta-link" href="https://github.com/robbin/wanda" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        <a class="meta-link" href="https://wandabot.app/" target="_blank" rel="noopener">官网<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        <a class="meta-link" href="https://github.com/robbin/wanda/blob/main/docs/PHILOSOPHY.zh-CN.md" target="_blank" rel="noopener">设计哲学<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        <a class="meta-link" href="https://wandabot.app/" target="_blank" rel="noopener">Website<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        <a class="meta-link" href="https://github.com/robbin/wanda/blob/main/docs/PHILOSOPHY.md" target="_blank" rel="noopener">Design Philosophy<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
           137
         </span>
-          <span class="stat" title="主要语言">
+          <span class="stat" title="Primary language">
           <span class="lang-dot" style="--lang-color:#3178c6"></span>TypeScript
         </span>
           </div>
@@ -95,28 +107,28 @@
       <article class="card card-featured" id="Echo">
         <header class="card-head">
           <h3><a href="https://github.com/robbin/echo" target="_blank" rel="noopener">Echo</a></h3>
-          <a class="anchor" href="#Echo" aria-label="复制 Echo 的链接" title="本项目链接">#</a>
-          <span class="badge">精选</span>
+          <a class="anchor" href="#Echo" aria-label="Link to Echo" title="Permalink to this project">#</a>
+          <span class="badge">Featured</span>
         </header>
-        <p class="tagline">极简的 macOS 原生菜单栏语音输入工具：按快捷键开麦说话，自动去口癖并把干净文字贴回当前输入框，也支持中文口述直接输出地道英文。</p>
+        <p class="tagline">A minimal native macOS menu bar voice-to-text app: press a hotkey to speak, strip filler words automatically, paste clean text into the active input field, or dictate in Chinese and output idiomatic English directly.</p>
         <ul class="highlights">
-          <li>专为桌面重工作流打磨：把打字和口述拆开，只做几 MB 的纯 Swift 原生菜单栏挂件，不塞 Electron 也不替换系统输入法；支持短按长讲、长按松手即停并适配外置小键盘，高频指挥 AI 或连讲十几分钟都很跟手。</li>
-          <li>不抢焦点，不碰隐私红线：坚决不霸占系统 Fn 键、不申请「输入监控」权限，也不抓屏；录音浮窗不打断当前窗口输入，自动避开密码框，并在粘贴后恢复原有剪贴板。</li>
-          <li>长口述不丢稿，自带词表与 API Key：录音与识别原文先存本地，异常断线也能找回；一份纯文本个人词表同时纠正听写和润色专词；完全开源自带 Key 按实际用量付费，录音和历史只留在自己电脑。</li>
+          <li>Built for heavy desktop workflows: separates dictation from typing as a few-megabyte pure Swift menu bar utility with zero Electron and no system IME replacement; supports tap-to-toggle for long dictations, hold-to-talk, and external keypads.</li>
+          <li>Never steals focus or crosses privacy boundaries: refuses to hijack the system Fn key, requests no Input Monitoring or screen recording permissions, uses a non-activating floating capsule, skips password fields, and restores your clipboard after pasting.</li>
+          <li>Recoverable long dictations with BYO keys and vocabulary: saves audio and raw transcripts locally first so disconnects never lose your words; a plain-text personal vocabulary improves both realtime ASR and LLM polishing, with all recordings staying on your Mac.</li>
         </ul>
-        <ul class="stack" aria-label="技术栈">
+        <ul class="stack" aria-label="Tech stack">
           <li>Swift</li><li>macOS 14+</li><li>AppKit / Carbon</li><li>AVAudioEngine</li><li>Qwen3-ASR Realtime</li><li>OpenAI-compatible LLM</li>
         </ul>
         <footer class="card-foot">
           <a class="meta-link" href="https://github.com/robbin/echo" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        <a class="meta-link" href="https://github.com/robbin/echo/blob/main/docs/echo-vs-typeless.md" target="_blank" rel="noopener">Echo vs Typeless<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        <a class="meta-link" href="https://github.com/robbin/echo/blob/main/docs/philosophy.md" target="_blank" rel="noopener">设计哲学<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        <a class="meta-link" href="https://github.com/robbin/echo/blob/main/docs/echo-vs-typeless.md" target="_blank" rel="noopener">Echo vs Typeless (ZH)<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        <a class="meta-link" href="https://github.com/robbin/echo/blob/main/docs/philosophy.md" target="_blank" rel="noopener">Design Philosophy (ZH)<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
           58
         </span>
-          <span class="stat" title="主要语言">
+          <span class="stat" title="Primary language">
           <span class="lang-dot" style="--lang-color:#f05138"></span>Swift
         </span>
           </div>
@@ -125,27 +137,27 @@
       <article class="card" id="paseo-antigravity">
         <header class="card-head">
           <h3><a href="https://github.com/robbin/paseo-antigravity" target="_blank" rel="noopener">paseo-antigravity</a></h3>
-          <a class="anchor" href="#paseo-antigravity" aria-label="复制 paseo-antigravity 的链接" title="本项目链接">#</a>
+          <a class="anchor" href="#paseo-antigravity" aria-label="Link to paseo-antigravity" title="Permalink to this project">#</a>
           
         </header>
-        <p class="tagline">让 Paseo 里的 Antigravity 编程 Agent 更可靠：长会话不轻易中断，停止、恢复和额度查询都有据可查。</p>
+        <p class="tagline">Makes Antigravity coding agents inside Paseo reliable for long sessions: clean cancellation, guarded recovery, and transparent plan-quota tracking.</p>
         <ul class="highlights">
-          <li>基于 Paseo 官方 ACP SDK 封装 Google 官方 agy CLI，补强取消超时、POSIX 进程组与 Windows Job Object 清理、大段历史恢复、原生 wire steer 与电脑睡眠唤醒处理，并保留底层错误原因。</li>
-          <li>可选的 SSE 停滞恢复、Paseo MCP 懒加载代理与本地 Swarm Board 监控均默认关闭；开启后保护前台工具、待审批、提问卡片与未完成后台／Swarm 任务，仅在安全条件满足时取消并尝试续接，不盲目重放原始用户请求。</li>
-          <li>通过官方 agy /usage 命令展示套餐额度并支持实时开关，沿用已有 CLI 登录而不碰私有数据库；离线双 SDK 测试套件在 Linux、macOS 与 Windows CI 强制全量逐文件覆盖率门禁。</li>
+          <li>Wraps Google&#39;s official agy CLI on top of Paseo&#39;s official ACP SDK, hardening cancellation timeouts, POSIX process-group and Windows Job Object cleanup, large history replay, native wire steer, and sleep/wake recovery while preserving underlying error reasons.</li>
+          <li>Optional SSE stall recovery, Paseo MCP lazy-load proxy, and local Swarm Board monitoring all default to off; when enabled, guarded recovery protects foreground tools, pending approvals, question prompts, and active background/Swarm work instead of blindly replaying prompts.</li>
+          <li>Surfaces plan quotas via the official agy /usage command with a live toggle, reusing your existing CLI login without touching private databases; offline dual-SDK tests enforce full per-file coverage gates on Linux, macOS, and Windows CI.</li>
         </ul>
-        <ul class="stack" aria-label="技术栈">
+        <ul class="stack" aria-label="Tech stack">
           <li>TypeScript</li><li>Paseo Plugin</li><li>ACP</li><li>Antigravity CLI</li>
         </ul>
         <footer class="card-foot">
           <a class="meta-link" href="https://github.com/robbin/paseo-antigravity" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        <a class="meta-link" href="https://paseo.sh/plugins/robbin/better-paseo-antigravity" target="_blank" rel="noopener">Paseo 插件页<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        <a class="meta-link" href="https://paseo.sh/plugins/robbin/better-paseo-antigravity" target="_blank" rel="noopener">Paseo Plugin Page<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
           74
         </span>
-          <span class="stat" title="主要语言">
+          <span class="stat" title="Primary language">
           <span class="lang-dot" style="--lang-color:#3178c6"></span>TypeScript
         </span>
           </div>
@@ -154,17 +166,17 @@
       <article class="card" id="grokbot-local-agent">
         <header class="card-head">
           <h3><a href="https://github.com/robbin/grokbot-local-agent" target="_blank" rel="noopener">grokbot-local-agent</a></h3>
-          <a class="anchor" href="#grokbot-local-agent" aria-label="复制 grokbot-local-agent 的链接" title="本项目链接">#</a>
+          <a class="anchor" href="#grokbot-local-agent" aria-label="Link to grokbot-local-agent" title="Permalink to this project">#</a>
           
         </header>
-        <p class="tagline">让 Grok Bot 把重活交给同机的 Pi Agent，任务干完后反过来把 Bot 叫醒；<br>还能在 Telegram 上全程旁观 Pi 怎么干活。</p>
+        <p class="tagline">Hand heavy work from Grok Bot to a co-located Pi Agent and wake the Bot back up when done;<br>optionally follow Pi&#39;s live progress on Telegram.</p>
         <ul class="highlights">
-          <li>每个委派任务都有 ID、状态和产物目录，完成后只通过 webhook 发送 id、owner、state 和 exit_code，Bot 醒来后回读文件、核对结果再汇报。</li>
-          <li>对话轮次可能早已结束，通知只是延迟优化，磁盘状态才是唯一事实来源；漏掉 webhook 时用 pi-task pending 补收，而不是重跑任务。</li>
-          <li>给任务记录派发者 owner，pending 和 ack 都按 owner 过滤，避免多个 Bot 互相汇报别人的工作。</li>
-          <li>可选的 Telegram 旁观模块：每个 Pi 会话在手机上一条滚动更新的进度消息，回复结束另发最终结果全文；只发不收，推送前自动遮蔽疑似密钥。</li>
+          <li>Each delegated task gets its own ID, state, and artifact directory; upon completion, the webhook sends only id, owner, state, and exit_code so the Bot wakes up, reads disk files, verifies results, and reports back.</li>
+          <li>Disk state is the single source of truth while webhooks act purely as a latency optimization; if a webhook is missed, pi-task pending collects the result instead of re-running the job.</li>
+          <li>Records the dispatching owner on every task and filters pending/ack by owner so multiple bots never report each other&#39;s work.</li>
+          <li>Optional Telegram spectator module: one live-updating progress message per Pi session plus the full final output when done—outbound-only, with automatic redaction of suspected secrets before sending.</li>
         </ul>
-        <ul class="stack" aria-label="技术栈">
+        <ul class="stack" aria-label="Tech stack">
           <li>Node.js 22+</li><li>Pi RPC</li><li>Bash</li><li>Webhook</li><li>Telegram Bot API</li>
         </ul>
         <footer class="card-foot">
@@ -175,7 +187,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
           104
         </span>
-          <span class="stat" title="主要语言">
+          <span class="stat" title="Primary language">
           <span class="lang-dot" style="--lang-color:#f1e05a"></span>JavaScript
         </span>
           </div>
@@ -184,16 +196,16 @@
       <article class="card" id="android-adb-control">
         <header class="card-head">
           <h3><a href="https://github.com/robbin/android-adb-control" target="_blank" rel="noopener">android-adb-control</a></h3>
-          <a class="anchor" href="#android-adb-control" aria-label="复制 android-adb-control 的链接" title="本项目链接">#</a>
+          <a class="anchor" href="#android-adb-control" aria-label="Link to android-adb-control" title="Permalink to this project">#</a>
           
         </header>
-        <p class="tagline">给 Agent 的安卓手机操作技能：先看界面，再走一步，验证结果后才决定下一步。</p>
+        <p class="tagline">An instruction-only Agent Skill for controlling Android phones via ADB: observe the screen, perform one step, verify the outcome, then decide what&#39;s next.</p>
         <ul class="highlights">
-          <li>纯指令型 Agent Skill，不是 MCP Server 或后台服务；Pi、Codex CLI、Claude Code 和 OpenCode 共用同一份 SKILL.md 与参考文档。</li>
-          <li>默认限制 30 次设备状态变更和 5 分钟，发送、购买、删除、安装等动作必须单独授权，发送状态不明时不会自动重发。</li>
-          <li>明确不碰锁屏、验证码、支付验证和企业策略，也不做无人值守监控；截图和 UI XML 可能带隐私，交云端模型前要先确认数据策略。</li>
+          <li>Pure instruction-based Agent Skill—not an MCP server or background daemon; Pi, Codex CLI, Claude Code, and OpenCode share the same SKILL.md and reference docs.</li>
+          <li>Capped by default at 30 device state changes and 5 minutes; send, purchase, delete, and install actions require explicit approval, and uncertain sends are never retried automatically.</li>
+          <li>Explicitly stays out of lock screens, CAPTCHAs, payment verification, enterprise policies, and unattended monitoring; warns that screenshots and UI XML may contain private data before sending them to cloud models.</li>
         </ul>
-        <ul class="stack" aria-label="技术栈">
+        <ul class="stack" aria-label="Tech stack">
           <li>Agent Skill</li><li>ADB</li><li>Bash</li><li>Python</li>
         </ul>
         <footer class="card-foot">
@@ -204,7 +216,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
           105
         </span>
-          <span class="stat" title="主要语言">
+          <span class="stat" title="Primary language">
           <span class="lang-dot" style="--lang-color:#3572a5"></span>Python
         </span>
           </div>
@@ -213,16 +225,16 @@
       <article class="card" id="wechat-exporter">
         <header class="card-head">
           <h3><a href="https://github.com/robbin/wechat-exporter" target="_blank" rel="noopener">wechat-exporter</a></h3>
-          <a class="anchor" href="#wechat-exporter" aria-label="复制 wechat-exporter 的链接" title="本项目链接">#</a>
+          <a class="anchor" href="#wechat-exporter" aria-label="Link to wechat-exporter" title="Permalink to this project">#</a>
           
         </header>
-        <p class="tagline">把 macOS 微信 4.x 的 SQLCipher 本地库恢复成标准 SQLite，用来导出自己的聊天记录和联系人。</p>
+        <p class="tagline">An executable specification for recovering authorized local macOS WeChat 4.x SQLCipher databases into standard SQLite to export your own chat history and contacts.</p>
         <ul class="highlights">
-          <li>原来依赖的上游项目已下线，仓库改成一套可执行的实现规范：页面布局、密钥派生与 HMAC、逐页解密、WAL 处理和验收标准，Agent 可以据此从零写工具。</li>
-          <li>验收要求全页 HMAC、独立内容比对和逐库结论，只看文件头、表名或 integrity_check 不算恢复成功；未覆盖的版本差异必须明说。</li>
-          <li>产物是明文 SQLite，不是整理好的聊天文本，正文编码、联系人与附件关联仍需后续处理；也只覆盖客户端 db_storage 中实际存在的记录。</li>
+          <li>After the original upstream tool went offline, the repository shifted to a self-contained implementation spec—covering page layout, key derivation &amp; HMAC, page-by-page decryption, WAL handling, and acceptance criteria so coding agents can build the pipeline from scratch.</li>
+          <li>Acceptance requires full-page HMAC checks, independent content verification, and per-database verdicts—file headers, table names, or integrity_check alone don&#39;t count, and untested client version differences must be called out explicitly.</li>
+          <li>Outputs plaintext SQLite rather than formatted chat logs; body decoding, contact mapping, and attachment resolution remain downstream steps, and scope is limited to records present in local db_storage.</li>
         </ul>
-        <ul class="stack" aria-label="技术栈">
+        <ul class="stack" aria-label="Tech stack">
           <li>Agent Skill</li><li>SQLCipher</li><li>SQLite</li><li>Python</li>
         </ul>
         <footer class="card-foot">
@@ -233,7 +245,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
           229
         </span>
-          <span class="stat" title="主要语言">
+          <span class="stat" title="Primary language">
           <span class="lang-dot" style="--lang-color:#3572a5"></span>Python
         </span>
           </div>
@@ -244,34 +256,34 @@
 
     <section class="section" id="historical" aria-labelledby="historical-title">
       <div class="section-head">
-        <h2 id="historical-title"><span class="section-count">02</span>历史项目</h2>
-        <p class="section-desc">手工写代码的年代留下来的两个 Ruby 项目，以及一篇关于 ORM 缓存的设计模式文章。</p>
+        <h2 id="historical-title"><span class="section-count">02</span>Historical Projects</h2>
+        <p class="section-desc">Two Ruby projects from the hand-coded era, along with a classic write-up on ORM caching design patterns.</p>
       </div>
       <div class="list">
       <article class="card" id="javaeye3">
         <header class="card-head">
           <h3><a href="https://github.com/robbin/javaeye3" target="_blank" rel="noopener">javaeye3</a></h3>
-          <a class="anchor" href="#javaeye3" aria-label="复制 javaeye3 的链接" title="本项目链接">#</a>
+          <a class="anchor" href="#javaeye3" aria-label="Link to javaeye3" title="Permalink to this project">#</a>
           
         </header>
-        <p class="tagline">JavaEye 社区网站的源代码，Ruby on Rails，2006–2013 年的中国技术社区。</p>
+        <p class="tagline">Source code of the JavaEye developer community (Ruby on Rails), a pioneering Chinese tech community from 2006 to 2013.</p>
         <ul class="highlights">
-          <li>整个代码库约 7 万行 Ruby 与页面模板代码，Robbin 直接贡献了三万多行。</li>
-          <li>公开前移除了旧提交历史和一份含账号密码的敏感配置，源码本身已不再运行，保留下来是给手工写代码的年代留个记录。</li>
-          <li>附带《Web 应用的缓存设计模式》：从细颗粒度表设计和 n + 1 主键查询讲到 second_level_cache 二级对象缓存。</li>
+          <li>Roughly 70,000 lines of Ruby and view templates in total, with over 30,000 lines written directly by Robbin.</li>
+          <li>Published as an archive after stripping old commit history and a credential-bearing config file—no longer runnable, preserved as a record of the hand-written code era.</li>
+          <li>Includes &quot;Web Application Caching Design Patterns&quot;, walking through fine-grained schema design, n + 1 primary-key lookups, and second_level_cache object caching.</li>
         </ul>
-        <ul class="stack" aria-label="技术栈">
+        <ul class="stack" aria-label="Tech stack">
           <li>Ruby on Rails 2.3</li><li>MySQL</li><li>memcached</li>
         </ul>
         <footer class="card-foot">
           <a class="meta-link" href="https://github.com/robbin/javaeye3" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        <a class="meta-link" href="https://github.com/robbin/javaeye3/blob/main/web_cache_strategy.md" target="_blank" rel="noopener">缓存设计模式<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        <a class="meta-link" href="https://github.com/robbin/javaeye3/blob/main/web_cache_strategy.md" target="_blank" rel="noopener">Caching Patterns (ZH)<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
           68
         </span>
-          <span class="stat" title="主要语言">
+          <span class="stat" title="Primary language">
           <span class="lang-dot" style="--lang-color:#e34c26"></span>HTML
         </span>
           </div>
@@ -280,27 +292,27 @@
       <article class="card" id="robbin_site">
         <header class="card-head">
           <h3><a href="https://github.com/robbin/robbin_site" target="_blank" rel="noopener">robbin_site</a></h3>
-          <a class="anchor" href="#robbin_site" aria-label="复制 robbin_site 的链接" title="本项目链接">#</a>
+          <a class="anchor" href="#robbin_site" aria-label="Link to robbin_site" title="Permalink to this project">#</a>
           
         </header>
-        <p class="tagline">Robbin 当年的个人博客站，也是一份 ORM 缓存设计模式的教学级完整示例。</p>
+        <p class="tagline">Robbin&#39;s classic personal blog engine—and a complete teaching example of ORM caching design patterns.</p>
         <ul class="highlights">
-          <li>Padrino（基于 Sinatra 的轻量框架，不是 Rails）配 ActiveRecord 和 memcached，约 2500 行 Ruby 与模板代码，跑在 thin / zbatery 上。</li>
-          <li>model 层大量使用 acts_as_cached 和 second_level_cache，把多表关联拆成主键查询加对象缓存，用减少磁盘 IO 换性能。</li>
-          <li>仓库里的 webcache.md 就是那篇缓存设计模式文章，配合代码可以直接对照阅读。</li>
+          <li>Built with Padrino (a lightweight Sinatra-based framework, not Rails), ActiveRecord, and memcached—around 2,500 lines of Ruby and templates running on thin / zbatery.</li>
+          <li>Uses acts_as_cached and second_level_cache throughout the model layer, replacing multi-table joins with primary-key lookups plus object caching to cut disk I/O.</li>
+          <li>Ships with webcache.md right alongside the source so readers can study the caching write-up and working code side by side.</li>
         </ul>
-        <ul class="stack" aria-label="技术栈">
+        <ul class="stack" aria-label="Tech stack">
           <li>Ruby</li><li>Padrino</li><li>ActiveRecord</li><li>memcached</li><li>MySQL</li>
         </ul>
         <footer class="card-foot">
           <a class="meta-link" href="https://github.com/robbin/robbin_site" target="_blank" rel="noopener">GitHub<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-        <a class="meta-link" href="https://github.com/robbin/robbin_site/blob/master/webcache.md" target="_blank" rel="noopener">缓存设计模式<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
+        <a class="meta-link" href="https://github.com/robbin/robbin_site/blob/master/webcache.md" target="_blank" rel="noopener">Caching Patterns (ZH)<svg class="icon-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
           <div class="stats">
           <span class="stat" title="GitHub stars">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
           685
         </span>
-          <span class="stat" title="主要语言">
+          <span class="stat" title="Primary language">
           <span class="lang-dot" style="--lang-color:#701516"></span>Ruby
         </span>
           </div>
@@ -311,23 +323,30 @@
   </main>
 
   <footer class="site-footer">
-    <nav class="footer-projects" aria-label="更多作品">
-      <span class="footer-label">更多作品：</span>
+    <nav class="footer-projects" aria-label="More projects">
+      <span class="footer-label">More:</span>
       <a href="https://wandabot.app/" target="_blank" rel="noopener">Wanda Bot</a>
       <span class="footer-sep" aria-hidden="true">·</span>
       <a href="https://aitimeline.news/" target="_blank" rel="noopener">AI Timeline</a>
       <span class="footer-sep" aria-hidden="true">·</span>
       <a href="https://topwriters.me/" target="_blank" rel="noopener">TopWriters</a>
       <span class="footer-sep" aria-hidden="true">·</span>
-      <a href="https://fankaishuo.ai/" target="_blank" rel="noopener">AI 教程</a>
+      <a href="https://fankaishuo.ai/" target="_blank" rel="noopener">AI Courses</a>
       <span class="footer-sep" aria-hidden="true">·</span>
-      <a href="https://fankai.me/" target="_blank" rel="noopener">个人主站</a>
+      <a href="https://fankai.me/" target="_blank" rel="noopener">Personal Site</a>
     </nav>
     <div class="footer-meta">
       <span>projects.fankai.me</span>
       <span class="footer-sep" aria-hidden="true">·</span>
-      <span>项目数据来自 <a href="https://github.com/robbin" target="_blank" rel="noopener">GitHub</a></span>
+      <span>Project metadata from <a href="https://github.com/robbin" target="_blank" rel="noopener">GitHub</a></span>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll("[data-lang-switch]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (location.hash) a.href = a.getAttribute("href").split("#")[0] + location.hash;
+      });
+    });
+  </script>
 </body>
 </html>

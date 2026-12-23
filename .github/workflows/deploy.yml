@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "zh-CN/index.html"
       - "assets/**"
       - "projects.json"
       - "build.mjs"
@@ -14,6 +15,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "zh-CN/index.html"
       - "assets/**"
       - "projects.json"
       - "build.mjs"
@@ -53,14 +55,15 @@ jobs:
       - name: Validate schema and render offline HTML
         run: node build.mjs --offline
 
-      - name: Ensure committed index.html matches projects.json
-        run: git diff --exit-code index.html
+      - name: Ensure committed HTML matches projects.json
+        run: git diff --exit-code index.html zh-CN/index.html
 
       - name: Assemble publish directory
         run: |
           rm -rf dist
           mkdir -p dist
           cp index.html dist/
+          cp -R zh-CN dist/
           cp -R assets dist/
 
       - name: Record verified directory SHA-256
