@@ -221,12 +221,12 @@
             "en": [
               "Wraps Google's official agy CLI on top of Paseo's official ACP SDK, hardening cancellation timeouts, POSIX process-group and Windows Job Object cleanup, large history replay, native wire steer, and sleep/wake recovery while preserving underlying error reasons.",
               "Optional SSE stall recovery, Paseo MCP lazy-load proxy, and local Swarm Board monitoring all default to off; when enabled, guarded recovery protects foreground tools, pending approvals, question prompts, and active background/Swarm work instead of blindly replaying prompts.",
-              "Surfaces plan quotas via the official agy /usage command with a live toggle, reusing your existing CLI login without touching private databases; offline dual-SDK tests enforce full per-file coverage gates on Linux, macOS, and Windows CI."
+              "Surfaces plan quotas via the official agy /usage command with a live toggle, reusing your existing CLI login without touching private databases; offline dual-SDK tests enforce full per-file coverage gates on Linux and Windows CI."
             ],
             "zh": [
               "基于 Paseo 官方 ACP SDK 封装 Google 官方 agy CLI，补强取消超时、POSIX 进程组与 Windows Job Object 清理、大段历史恢复、原生 wire steer 与电脑睡眠唤醒处理，并保留底层错误原因。",
               "可选的 SSE 停滞恢复、Paseo MCP 懒加载代理与本地 Swarm Board 监控均默认关闭；开启后保护前台工具、待审批、提问卡片与未完成后台／Swarm 任务，仅在安全条件满足时取消并尝试续接，不盲目重放原始用户请求。",
-              "通过官方 agy /usage 命令展示套餐额度并支持实时开关，沿用已有 CLI 登录而不碰私有数据库；离线双 SDK 测试套件在 Linux、macOS 与 Windows CI 强制全量逐文件覆盖率门禁。"
+              "通过官方 agy /usage 命令展示套餐额度并支持实时开关，沿用已有 CLI 登录而不碰私有数据库；离线双 SDK 测试套件在 Linux 与 Windows CI 强制全量逐文件覆盖率门禁。"
             ]
           },
           "stack": [

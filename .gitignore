@@ -1,3 +1,5 @@
+.env
+.env.*
 shots/
 NOTES.md
 dist/
