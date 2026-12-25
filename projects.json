@@ -12,24 +12,34 @@
     "nav": [
       {
         "label": {
+          "en": "Wanda Bot",
+          "zh": "Wanda Bot"
+        },
+        "href": {
+          "en": "https://wandabot.app/?utm_source=projects.fankai.me&utm_medium=website&utm_content=header_nav",
+          "zh": "https://wandabot.app/zh-CN/?utm_source=projects.fankai.me&utm_medium=website&utm_content=header_nav"
+        }
+      },
+      {
+        "label": {
+          "en": "Courses",
+          "zh": "AI 课程"
+        },
+        "href": "https://fankaishuo.ai/?utm_source=projects.fankai.me&utm_medium=website&utm_content=header_nav"
+      },
+      {
+        "label": {
           "en": "Home",
           "zh": "主站"
         },
-        "href": "https://fankai.me/"
+        "href": "https://fankai.me/?utm_source=projects.fankai.me&utm_medium=website&utm_content=header_nav"
       },
       {
         "label": {
           "en": "AI News",
           "zh": "新闻站"
         },
-        "href": "https://aitimeline.news/"
-      },
-      {
-        "label": {
-          "en": "Courses",
-          "zh": "课程站"
-        },
-        "href": "https://fankaishuo.ai/"
+        "href": "https://aitimeline.news/?utm_source=projects.fankai.me&utm_medium=website&utm_content=header_nav"
       }
     ],
     "moreProjects": [
@@ -39,37 +49,37 @@
           "zh": "Wanda Bot"
         },
         "href": {
-          "en": "https://wandabot.app/",
-          "zh": "https://wandabot.app/zh-CN/"
+          "en": "https://wandabot.app/?utm_source=projects.fankai.me&utm_medium=website&utm_content=site_footer",
+          "zh": "https://wandabot.app/zh-CN/?utm_source=projects.fankai.me&utm_medium=website&utm_content=site_footer"
         }
+      },
+      {
+        "label": {
+          "en": "AI Courses",
+          "zh": "AI 课程"
+        },
+        "href": "https://fankaishuo.ai/?utm_source=projects.fankai.me&utm_medium=website&utm_content=site_footer"
       },
       {
         "label": {
           "en": "AI Timeline",
           "zh": "AI Timeline"
         },
-        "href": "https://aitimeline.news/"
+        "href": "https://aitimeline.news/?utm_source=projects.fankai.me&utm_medium=website&utm_content=site_footer"
       },
       {
         "label": {
           "en": "TopWriters",
           "zh": "TopWriters"
         },
-        "href": "https://topwriters.me/"
-      },
-      {
-        "label": {
-          "en": "AI Courses",
-          "zh": "AI 教程"
-        },
-        "href": "https://fankaishuo.ai/"
+        "href": "https://topwriters.me/?utm_source=projects.fankai.me&utm_medium=website&utm_content=site_footer"
       },
       {
         "label": {
           "en": "Personal Site",
           "zh": "个人主站"
         },
-        "href": "https://fankai.me/"
+        "href": "https://fankai.me/?utm_source=projects.fankai.me&utm_medium=website&utm_content=site_footer"
       }
     ],
     "social": [
@@ -142,8 +152,8 @@
                 "zh": "官网"
               },
               "href": {
-                "en": "https://wandabot.app/",
-                "zh": "https://wandabot.app/zh-CN/"
+                "en": "https://wandabot.app/?utm_source=projects.fankai.me&utm_medium=website&utm_content=project_card",
+                "zh": "https://wandabot.app/zh-CN/?utm_source=projects.fankai.me&utm_medium=website&utm_content=project_card"
               }
             },
             {
@@ -157,7 +167,7 @@
               }
             }
           ],
-          "stars": 137,
+          "stars": 142,
           "language": "TypeScript"
         },
         {
@@ -205,7 +215,7 @@
               "href": "https://github.com/robbin/echo/blob/main/docs/philosophy.md"
             }
           ],
-          "stars": 58,
+          "stars": 60,
           "language": "Swift"
         },
         {
@@ -244,7 +254,7 @@
               "href": "https://paseo.sh/plugins/robbin/better-paseo-antigravity"
             }
           ],
-          "stars": 74,
+          "stars": 76,
           "language": "TypeScript"
         },
         {
@@ -278,7 +288,7 @@
             "Telegram Bot API"
           ],
           "links": [],
-          "stars": 104,
+          "stars": 105,
           "language": "JavaScript"
         },
         {
